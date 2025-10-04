@@ -1,0 +1,187 @@
+/* ========================================
+   ESTILOS PARA LA SECCIÓN "EMPRESA" (ABOUT)
+   ======================================== */
+
+.about-section {
+  /* Se aumenta el padding superior para dar espacio al clip-path del hero */
+  padding: 3.5rem 1rem 4rem 1rem;
+  background-color: var(--color-background, #f9f9f9);
+  text-align: center;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-header {
+  margin-bottom: 1rem;
+}
+
+.about-header .title {
+  color: var(--color-primary, #001a49);
+  margin-bottom: 0.5rem;
+}
+
+.about-header .subtitle {
+  color: var(--color-textSecondary, #666);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.about-card {
+  background-color: var(--color-surface, #fff);
+  padding: 2rem;
+  border-radius: var(--border-radius-main, 12px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.about-icon-wrapper {
+  width: 74px;
+  height: 74px;
+  margin: 1.5rem auto; /* Centra el círculo horizontalmente */
+  background-color: var(--color-primary, #8B5C2A);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-card-icon {
+  width: 34px; /* Tamaño del ícono dentro del círculo */
+  height: 34px;
+  filter: invert(1); /* ¡La magia! Esto hace que cualquier SVG negro se vuelva blanco */
+}
+
+.about-card-title {
+  font-size: 1.5rem;
+  color: var(--color-primary, #8B5C2A);
+  margin-bottom: 0.75rem;
+}
+
+.about-card-text {
+  color: var(--color-textSecondary, #666);
+  line-height: 1.7;
+}
+
+.how-it-works {
+  margin-bottom: 3rem;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.step-card {
+  text-align: center;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  border-radius: 50%;
+  background-color: var(--color-primary, #8B5C2A);
+  color: var(--color-surface, white);
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto 1rem;
+}
+
+.step-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-cta-container {
+  margin-top: 2rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .about-content, .steps-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- ESTILOS PARA HACER LAS TARJETAS REDONDAS EN MÓVIL --- */
+  .about-card {
+    width: 280px; /* Ancho fijo */
+    height: 280px; /* Alto fijo, igual al ancho para ser un círculo */
+    border-radius: 20%; /* Esto crea el círculo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente */
+    align-items: center; /* Centra el contenido horizontalmente */
+    margin: 0 auto; /* Centra la tarjeta misma en el grid */
+    padding: 10rem 0.5rem; /* Ajustamos el padding para el espacio interior */
+  }
+
+  .about-card-icon {
+    width: 50px; /* Reducimos un poco el ícono */
+    height: 50px;
+    margin-bottom: 0.5rem;
+  }
+
+  .about-card-title {
+    font-size: 1.2rem; /* Ajustamos el tamaño del título */
+  }
+
+  /* Ajustes para la nueva visión de los pasos en móvil */
+  .step-card {
+    width: 280px; /* Mismo tamaño que las tarjetas de misión/historia */
+    height: 280px;
+    border-radius: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1rem auto; /* Añadimos margen inferior para separación */
+    padding: 1rem;
+    background-color: var(--color-background, #fafafa); /* Oscurecemos muy sutilmente el fondo */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    text-align: center;
+  }
+
+  /* Alineación específica para los pasos */
+  .steps-container .step-card:nth-child(1),
+  .steps-container .step-card:nth-child(3) {
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .steps-container .step-card:nth-child(2) {
+    margin-right: 0;
+    margin-left: auto;
+  }
+
+  .step-number {
+    margin-bottom: 0.5rem; /* Espacio entre el número y el título */
+  }
+
+  .step-title {
+    font-size: 1.2rem; /* Mismo tamaño que los títulos de las otras tarjetas */
+  }
+}
+
+/* Estilos específicos para pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .about-section {
+    padding: 2.5rem 1rem;
+  }
+}

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Un artículo del blog de RUIJOS.Store sobre calidad de vida, hogar y crecimiento personal." id="meta-description">
+  <!-- Los meta tags de SEO se insertarán aquí dinámicamente con JS -->
+  <title>Cargando artículo... - RUIJOS.Store Blog</title>
+
+  <!-- Estilos compartidos y específicos -->
+  <link rel="stylesheet" href="./styles/normalize.css" />
+  <link rel="stylesheet" href="./styles/index.css" />
+  <link rel="stylesheet" href="./styles/article.css" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./images/favicon.png" />
+</head>
+<body>
+
+  <header class="article-header">
+    <div class="article-header-container">
+      <a href="./index.html#blog" class="header-logo-link">
+        <img src="./images/logo_gem.store.png" alt="RUIJOS.Store logo" class="header-logo js-logo-img">
+      </a>
+      <a href="./index.html#blog" class="cta-back" title="Volver al Blog">
+        <img src="./images/arrow_left.svg" alt="Volver al Blog">
+      </a>
+    </div>
+  </header>
+
+  <main class="article-main-container">
+    <article id="article-content-container">
+      <!-- El contenido del artículo se cargará aquí -->
+      <div class="loading-placeholder">
+        <div class="spinner"></div>
+        <p>Cargando inspiración...</p>
+      </div>
+    </article>
+
+    <!-- Sección de "Leer más" -->
+    <aside id="read-more-section" class="read-more-section">
+      <!-- Otros artículos se cargarán aquí -->
+    </aside>
+  </main>
+
+  <footer class="footer" id="footer">
+    <!-- El footer puede ser el mismo que en index.html, o una versión simplificada -->
+    <section class="footer_column">
+      <a href="./index.html" class="footer-logo-link">
+        <img src="./images/logo_gem.store.png" alt="RUIJOS.Store logo" class="footer-logo js-logo-img">
+      </a>
+        <div class="item_desc">
+          <span>Calidad de vida a tu alcance.</span>
+        </div>
+    </section>
+     <section class="footer_column">
+      <div class="footer_contact  flex_column">
+        <div class="item_title">Un placer atenderles al:</div>
+        <div class="company_phone flex_row">
+          <a id="js-footer-whatsapp" href="" target="_blank" rel="noopener noreferrer" class="flex_row" style="color: inherit; align-items: center; gap: 10px;">
+            <img src="./images/bxl-whatsapp.svg" loading="lazy" alt="WA_icon" class="footer_icons" />
+            <p>Cargando...</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </footer>
+
+  <script src="./data/data-blog.js" defer></script>
+  <script src="./data/config.js" defer></script>
+  <script src="./js/article.js" defer></script>
+  <script src="./js/branding.js" defer></script>
+</body>
+</html>

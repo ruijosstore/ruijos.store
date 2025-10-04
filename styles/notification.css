@@ -1,0 +1,27 @@
+/* styles/notification.css */
+
+.add-to-cart-notification {
+  visibility: hidden; /* Oculto por defecto */
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-success, #28a745); /* Verde éxito */
+  color: var(--color-surface, white);
+  padding: 16px 20px; /* Aumentamos el padding para más espacio */
+  border-radius: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1002; /* Asegura que esté por encima del carrito (1001) y el menú */
+  font-size: 16px; /* Hacemos la fuente un poco más grande */
+  font-weight: 600;
+  min-width: 280px; /* Ancho mínimo para que no se vea muy pequeña */
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease, bottom 0.3s ease;
+}
+
+.add-to-cart-notification.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 85px; /* Posición final, justo encima del menú inferior móvil */
+}

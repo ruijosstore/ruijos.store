@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta Tags Dinámicos (se llenarán con JS) -->
+  <title>Cargando producto...</title>
+  <meta id="og-title" property="og:title" content="RUIJOS.Store">
+  <meta id="og-description" property="og:description" content="Calidad de vida al alcance de todos.">
+  <meta id="og-image" property="og:image" content="./images/logo_gem.store.png">
+  <meta property="og:type" content="website">
+
+  <!-- Estilos para el loader -->
+  <style>
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #fdfaf6; font-family: sans-serif; }
+    .loader { border: 4px solid #f3f3f3; border-top: 4px solid #8B5C2A; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+
+  <!-- Scripts de datos -->
+  <script src="./data/data.js"></script>
+  <script src="./data/config.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const productId = parseInt(params.get('product'), 10);
+
+      if (productId && window.dataProducts) {
+        const product = window.dataProducts.find(p => p.id === productId);
+
+        if (product) {
+          // Actualizamos los meta tags para los crawlers de redes sociales
+          const brandName = window.CLIENT_CONFIG?.brandName || 'RUIJOS.Store';
+          document.title = `${product.name} - ${brandName}`;
+          document.getElementById('og-title').setAttribute('content', product.name);
+          document.getElementById('og-description').setAttribute('content', product.description);
+          // Usamos la primera imagen del producto para la vista previa
+          const imageUrl = new URL(product.images[0], window.location.href).href;
+          document.getElementById('og-image').setAttribute('content', imageUrl);
+        }
+      }
+
+      // Redirigimos al usuario final a la página principal con el hash correcto
+      // La redirección se hace con un pequeño delay para dar tiempo a los crawlers
+      setTimeout(() => {
+        window.location.href = `./index.html#product/${productId || ''}`;
+      }, 250);
+    });
+  </script>
+</head>
+<body>
+  <div class="loader"></div>
+</body>
+</html>

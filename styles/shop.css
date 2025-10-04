@@ -1,0 +1,709 @@
+/* ========================================
+   CATÁLOGO ORIGINAL - ESTILOS PRINCIPALES
+   ======================================== */
+
+/* Contenedor principal del catálogo */
+.shopContainer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: var(--color-background); /* Usar variable de tema */
+  min-width: 360px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Contenedor de productos */
+.productsContainer {
+  padding: 0em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 340px;
+  width: 100%;
+  align-content: center;
+}
+
+/* Contenedor de categorías */
+.categoriesContainer {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 100%;
+  border-radius: 0 0 1rem 1rem;
+  color: var(--color-text-primary); /* Usar variable de tema */
+  background-color: var(--color-surface); /* Usar variable de tema */
+  padding: 0 1em;
+}
+
+/* ========================================
+   PRODUCTO ACTIVO - DETALLES PRINCIPALES
+   ======================================== */
+
+/* Contenedor principal del producto activo */
+.activeProduct {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  background-color: var(--color-backgroundHighlight); /* Usar variable de tema */
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+.activeProduct > div {
+  box-sizing: border-box;
+  flex: 1 1 320px;
+  min-width: 320px;
+  padding: 2em;
+  align-content: center;
+}
+
+/* Contenedor de la imagen principal del producto */
+.productSelectedActiveImage_container {
+  width: 100%;
+  height: 45vh;
+  border-radius: 10px;
+  outline: 0.5em solid grey;
+}
+
+/* Imagen principal del producto */
+.activeProductImage {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+/* Galería de imágenes del producto */
+.activeProduct_gallery {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100px;
+  gap: 0.1em;
+  justify-content: center;
+}
+
+/* Contenedor de detalles del producto */
+.productSelectedContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-surface); /* Usar variable de tema */
+  width: 100%;
+  border-radius: 10px;
+  padding: 0.5em;
+}
+
+/* ========================================
+   DETALLES DEL PRODUCTO
+   ======================================== */
+
+/* Contenedor de textos del producto */
+.activeProductTexts {
+  background-color: var(--color-backgroundHighlight); /* Usar variable de tema */
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "productDetails"
+    "priceContainer"
+    "btProductBuy";
+  border-radius: 5px;
+  padding: 0 0.5rem;
+}
+
+/* Sección de detalles */
+.productDetails {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2em;
+  padding: 0 0.5em;
+}
+
+.productDetails > div {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: small;
+}
+
+/* Contenedores de información */
+.boxContainer {
+  color: var(--color-text-primary); /* Usar variable de tema */
+  display: flex;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.boxINcontainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 45%;
+  max-height: 45%;
+}
+
+/* Etiquetas de detalles */
+.labelDetails {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Títulos centrados */
+.centerTitles {
+  margin: 0 auto;
+}
+
+/* Grupos con borde */
+.borderGroup {
+  width: 100%;
+  padding: 0 0.5em;
+  border: 1px solid var(--color-border); /* Usar variable de tema */
+}
+
+/* Nombre del producto seleccionado */
+.selectedProductName {
+  width: 100%;
+  height: 3em;
+}
+
+/* ========================================
+   PRECIO Y BOTONES
+   ======================================== */
+
+/* Contenedor del precio */
+.activeProduct_price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+/* Contenedor de iconos móviles */
+.iconSpecMovil_container {
+  width: 100px;
+}
+
+/* Botón de envío al carrito móvil */
+.btSendCart_movil {
+  text-align: center;
+  border-radius: 0.5rem;
+  color: var(--color-text-primary); /* Usar variable de tema */
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+  display: block;
+  padding: 0.1em 1em;
+}
+
+/* ========================================
+   VISIBILIDAD MÓVIL
+   ======================================== */
+
+/* Elementos visibles en móvil */
+.show_movil {
+  display: none;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media screen and (max-width: 768px) {
+  .main {
+    width: 100vw;
+  }
+
+  .block_about,
+  .block_contact,
+  .shopContainer {
+    width: 100vw;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer {
+    width: 100vw;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 160px; /* Espacio para evitar que el bottom-nav obstruya el newsletter */
+  }
+
+  .footer_column {
+    padding: 0.5em 0;
+    text-align: center;
+    width: auto;
+  }
+
+  .title {
+    font-size: 28px; /* Aumentado para mejor legibilidad en móvil */
+    margin-bottom: 10px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 18px; /* Aumentado para mejor legibilidad */
+    margin-bottom: 10px;
+    line-height: 1.4;
+    max-width: 90%; /* Más ancho en móvil para aprovechar el espacio */
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    color: #666; /* Color más suave para jerarquía visual */
+    font-weight: 400;
+  }
+
+  .paragraph {
+    font-size: 16px; /* Mínimo recomendado para móvil */
+    text-align: justify;
+    line-height: 1.4;
+  }
+
+  .siteLogo {
+    display: none;
+  }
+
+  .hero {
+    width: 100%;
+    min-height: 50vh;
+  }
+
+  .nav_link--menu {
+    position: fixed;
+    background-color: #000000;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.7s opacity;
+  }
+
+  .nav_link--show {
+    --show: block;
+    opacity: 1;
+    pointer-events: unset;
+  }
+
+  .productDetails_movil {
+    display: none;
+  }
+
+  .productDetails_movil_show {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: white;
+    height: 97vh;
+    z-index: 101;
+    width: 96%;
+    padding: 1.5em;
+  }
+
+  .iconSpecMovil_container {
+    width: 72px;
+  }
+
+  .show_movil {
+    width: 100%;
+    display: flex;
+    gap: 0.5em;
+  }
+
+  .hide_movil {
+    display: none;
+  }
+
+  .btMovilDetails_close {
+    border: #000000 solid 1px;
+  }
+
+  .btMovilDetails_close_show {
+    display: block;
+    border: #000000 solid 1px;
+  }
+
+  .nav_close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 30px;
+    cursor: pointer;
+    background-color: #ffffff;
+  }
+
+  .aboutInfo_Container {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .categoryActive {
+    margin: 0 auto;
+    display: block;
+  }
+
+  .categoriesContainer {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.25em;
+  }
+
+  .galleryCategories {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 0.1em;
+  }
+
+  .galleryCategoriesSelector {
+    justify-content: center;
+    gap: 0px 0.5em;
+  }
+
+  .galleryCategoriesSelector--active {
+    border-radius: 0.5rem;
+    position: relative;
+  }
+
+  .galleryCategoriesSelector--active::before {
+    display: none;
+  }
+
+  .galleryCategoriesSelector--active::after {
+    display: none;
+  }
+
+  .galleryCategoriesImage {
+    width: 100%;
+    text-align: center;
+    width: 42px;
+    height: 42px;
+  }
+
+  .galleryCategoriesDesc {
+    display: none;
+  }
+
+  .productSelectedActiveImage_container {
+    max-width: 340px;
+    max-height: 340px;
+    outline: 0;
+    padding: 10px;
+  }
+
+  .activeProduct_gallery {
+    height: 54px;
+    gap: 0.5em;
+    justify-content: center;
+  }
+
+  .activeProductGallerySelector {
+    width: 54px;
+    height: 54px;
+    padding: 0em;
+  }
+
+  .activeProductGallerySelector--active {
+    border: 0.5px solid gray;
+    padding: 0.3em;
+    border-radius: 0;
+  }
+
+  .activeProductGallerySelector--active::before {
+    display: none;
+  }
+
+  .activeProductGallerySelector--active::after {
+    display: none;
+  }
+
+  .activeProduct_price {
+    padding: 0.75em;
+  }
+
+  .productPrice,
+  .activeProductName,
+  .activeProductDescription,
+  .categoriesTitle {
+    font-size: small;
+  }
+
+  .img_thumbnails {
+    width: 24px;
+  }
+
+  .galleryProductsByCategoryImage {
+    width: 54px;
+    height: 54px;
+  }
+
+  .galleryProductsByCategory {
+    gap: 0.2em;
+    justify-content: center;
+    height: 74px;
+  }
+
+  .galleryProductsByCategorySelector {
+    padding: 0.5em;
+    width: 64px;
+    height: 64px;
+  }
+
+  .galleryProductsByCategorySelector--active {
+    padding: 0.2em;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    position: relative;
+  }
+
+  .productSelectedContainer {
+    gap: 0.5em;
+  }
+
+  .boxSelectSpecs {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .labelDetails {
+    display: none;
+  }
+
+  .activeProduct {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .activeProduct > div {
+    padding: 0.5em;
+  }
+
+  .containerColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .movilContact_flexReverse {
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0;
+    padding: 0;
+  }
+
+  .movilContact_rebuilt {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .movilContact_rebuilt > div {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Ocultamos los botones de ascensor en la vista móvil */
+  .upDown_buttons {
+    display: none;
+  }
+
+  /* Responsive para el formulario de contacto en móvil */
+  .contact_info_form {
+    margin: 15px !important;
+    padding: 15px !important;
+    width: calc(100% - 30px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .form_container {
+    width: 100% !important;
+  }
+
+  .form_container input,
+  .form_container textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    font-size: 16px !important;
+  }
+
+  .contact_form_button {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px 0 !important;
+  }
+}
+
+/* Ajuste responsive para pantallas muy pequeñas */
+@media screen and (max-width: 435px) {
+  .shopContainer,
+  .block_about,
+  .block_contact {
+    min-width: 0 !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  .footer {
+    min-width: 0 !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding-bottom: 160px !important; /* Mantener espacio para bottom-nav */
+  }
+  
+  .footer_column {
+    min-width: 0 !important;
+    width: 100vw !important;
+  }
+
+  /* Optimización para pantallas muy pequeñas */
+  .subtitle {
+    max-width: 90%; /* Máximo aprovechamiento del espacio en pantallas pequeñas */
+    font-size: 16px; /* Tamaño ligeramente menor para pantallas muy pequeñas */
+  }
+
+  /* Asegurar que los subtítulos dentro de contenedores .title también se vean correctamente en pantallas pequeñas */
+  .title .subtitle {
+    max-width: 90%;
+    font-size: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    color: #666;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+  /* Solución definitiva para el subtítulo de contacto en pantallas pequeñas */
+  #contact_title .subtitle,
+  .contact-subtitle {
+    max-width: 90% !important;
+    font-size: 16px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+    color: #666 !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    display: block !important;
+}
+
+  /* Responsive para el formulario de contacto en pantallas muy pequeñas */
+  .contact_info_form {
+    margin: 10px !important;
+    padding: 10px !important;
+    width: calc(100% - 20px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+  .form_container input,
+  .form_container textarea {
+    padding: 10px !important;
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .contact_form_button {
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+}
+
+  /* Ajustar el contenedor principal de contacto */
+  .mainFlex > div {
+    padding: 1em !important;
+    min-width: 280px !important;
+  }
+}
+
+/* --- Estilos para el Modal de Notificación Genérico --- */
+.notification-modal {
+  position: fixed;
+  z-index: 105; /* Por encima de otros modales si es necesario */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-modal-content {
+  background-color: var(--color-surface, #fff);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.notification-modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--color-primary, #8B5C2A);
+}
+
+.notification-modal-content p {
+  margin-bottom: 1.5rem;
+  color: var(--color-textSecondary, #666);
+}
+
+.notification-modal-actions {
+  display: flex; /* ¡AQUÍ ESTÁ EL CAMBIO! Usamos flexbox */
+  justify-content: center; /* Centramos el contenido horizontalmente */
+  margin-top: 1.5rem; /* Espacio sobre el botón */
+}
+
+.notification-modal-actions {
+  width: auto; /* El ancho se ajustará al texto */
+  padding: 0.75rem 2rem; /* Hacemos el botón un poco más grande */
+}

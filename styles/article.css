@@ -1,0 +1,184 @@
+/* styles/article.css */
+
+body {
+  background-color: var(--color-background, #fdfaf6); /* Un fondo marfil muy suave */
+  color: var(--color-text-primary, #3d3d3d);
+}
+
+.article-header {
+  background-color: var(--color-surface, #fff);
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border, #e9d5c4);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.article-header-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.article-header .header-logo {
+  max-height: 40px;
+}
+
+.article-header .cta-back {
+  display: flex; /* Para centrar el ícono */
+  align-items: center;
+  justify-content: center;
+  width: 40px; /* Tamaño del botón */
+  height: 40px;
+  background-color: var(--color-secondary, #555); /* Gris plomo */
+  color: var(--color-surface, #fff); /* Color del ícono/texto */
+  font-weight: 500;
+  border-radius: 50%; /* Forma circular */
+  padding: 0; /* Eliminamos el padding para que el tamaño sea exacto */
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.article-header .cta-back img {
+  width: 20px; /* Tamaño del ícono */
+  height: 20px;
+  filter: invert(1); /* Asegura que el SVG sea blanco */
+}
+
+.article-header .cta-back:hover {
+  background-color: var(--color-primary, #333); /* Gris más oscuro */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.article-main-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+#article-content-container {
+  background-color: var(--color-surface, #fff);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.article-title {
+  font-size: 2.5rem;
+  color: var(--color-secondary, #6F4E37);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.article-meta {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--color-text-secondary, #a98c71);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border, #e9d5c4);
+}
+
+.article-main-image {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.article-body {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.article-body p {
+  margin-bottom: 1.5rem;
+}
+
+.article-body h3 {
+  font-size: 1.5rem;
+  color: var(--color-secondary, #6F4E37);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.article-body ul, .article-body ol {
+  padding-left: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-body li {
+  margin-bottom: 0.5rem;
+}
+
+/* Placeholder de carga */
+.loading-placeholder {
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--color-text-secondary, #a98c71);
+}
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-left-color: var(--color-secondary, #6F4E37);
+  animation: spin 1s ease infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Sección "Leer más" */
+.read-more-section {
+  margin-top: 4rem;
+  border-top: 1px solid var(--color-border, #e9d5c4);
+  padding-top: 2rem;
+}
+
+.read-more-title {
+  font-size: 1.5rem;
+  text-align: center;
+  color: var(--color-secondary, #6F4E37);
+  margin-bottom: 2rem;
+}
+
+.read-more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.read-more-card {
+  background: var(--color-surface, #fff);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+}
+.read-more-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.read-more-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.read-more-card h4 {
+  font-size: 1rem;
+  padding: 1rem;
+  margin: 0;
+  color: var(--color-secondary, #5c4033);
+}

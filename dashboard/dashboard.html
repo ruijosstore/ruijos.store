@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - RUIJOS.Store</title>
+  <link rel="stylesheet" href="./styles/dashboard.css">
+</head>
+
+<body style="visibility: hidden;"> <!-- Oculto por defecto hasta que JS verifique el acceso -->
+
+  <!-- ==================================== -->
+  <!--        MODAL DE AUTENTICACIÓN        -->
+  <!-- ==================================== -->
+  <div id="login-modal" class="login-modal">
+    <div class="login-modal-content">
+      <button class="close-button disabled-close" title="Acceso requerido" disabled>&times;</button>
+      <img src="../images/logo_gem.store.png" alt="Logo" class="login-logo js-logo-img">
+      <h3 class="login-title">Acceso Restringido</h3>
+      <p>Por favor, ingresa la contraseña para continuar.</p>
+      <form id="login-form" novalidate>
+        <div class="input-with-icon">
+          <input type="password" id="login-password-input" placeholder="Contraseña" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+        <p id="login-error-message" class="login-error"></p>
+      </form>
+    </div>
+  </div>
+  <!-- ==================================== -->
+  <!--       FIN MODAL AUTENTICACIÓN        -->
+  <!-- ==================================== -->
+
+  <header class="dashboard-header">
+    <h1>Panel de Administración</h1>
+    <div class="header-actions">
+        <button id="generate-file-btn" class="btn btn-success">Generar data.js</button>
+        <button id="generate-blog-file-btn" class="btn btn-secondary">Generar data-blog.js</button>
+        <button id="generate-tasks-file-btn" class="btn btn-secondary">Guardar Tareas</button>
+        <button id="generate-rates-file-btn" class="btn btn-info">Guardar Tasas</button>
+        <a href="../index.html" class="btn back-to-store-btn" target="_blank">Ver Tienda</a>
+    </div>
+  </header>
+
+  <nav class="dashboard-nav">
+    <button id="tab-btn-main-admin" class="dashboard-tab active">Administración del Catálogo</button>
+    <button id="tab-btn-blog" class="dashboard-tab">Administración de Blog</button>
+    <button id="tab-btn-marketing" class="dashboard-tab">Marketing Digital</button>
+    <button id="tab-btn-tools" class="dashboard-tab">Herramientas de Gestión</button>
+    <button id="tab-btn-rates" class="dashboard-tab">Casa de Cambio</button>
+    <button id="tab-btn-tasks" class="dashboard-tab">Gestión de Tareas</button>
+    <button id="tab-btn-setup" class="dashboard-tab">Configuración de Instalación</button>
+  </nav>
+
+  <main class="dashboard-container">
+    <!-- Panel de Administración del Catálogo -->
+    <div id="main-admin-panel" class="management-section">
+      <!-- Sub-navegación para el catálogo -->
+      <div class="catalog-nav">
+        <button id="catalog-tab-products" class="catalog-tab active">Gestión de Productos</button>
+        <button id="catalog-tab-categories" class="catalog-tab">Gestión de Categorías</button>
+      </div>
+
+      <!-- Panel de Categorías -->
+      <div id="category-management-panel" class="catalog-panel" style="display: none;">
+        <h2>Categorías</h2>
+        <div class="actions-bar" style="position: relative;">
+          <input type="text" id="category-search-input" class="search-input with-icon" placeholder="Buscar categoría para editar...">
+          <div id="category-search-results-container" class="search-results-dropdown" style="display: none;">
+            <!-- Los resultados de búsqueda de categorías se insertarán aquí -->
+          </div>
+          <button id="add-category-btn" class="btn btn-primary">Añadir Nueva Categoría</button>
+        </div>
+        <div id="category-editor-container" class="product-editor-container">
+          <div class="editor-placeholder">
+            <p>Busca una categoría para editar o haz clic en "Añadir Nueva Categoría" para empezar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Productos -->
+      <div id="product-management-panel" class="catalog-panel">
+        <h2>Productos</h2>
+        <div class="actions-bar" style="position: relative;">
+          <input type="text" id="search-input" class="search-input with-icon" placeholder="Buscar producto para editar...">
+          <!-- El modal de resultados ahora es un div simple que se mostrará aquí -->
+          <div id="product-search-results-container" class="search-results-dropdown" style="display: none;">
+            <!-- Los resultados se insertarán aquí -->
+          </div>
+          <button id="add-product-btn" class="btn btn-primary">Añadir Nuevo Producto</button>
+        </div>
+
+        <!-- Contenedor para la Ficha de Edición de Producto -->
+        <div id="product-editor-container" class="product-editor-container">
+          <div class="editor-placeholder">
+            <p>Busca un producto para editar o haz clic en "Añadir Producto" para empezar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Blog -->
+    <div id="blog-management-panel" class="management-section" style="display: none;">
+      <h2>Administración del Blog</h2>
+      <div class="actions-bar" style="position: relative;">
+        <input type="text" id="blog-search-input-admin" class="search-input"
+          placeholder="Buscar por título o autor...">
+        <div id="blog-search-results-container" class="search-results-dropdown" style="display: none;">
+          <!-- Los resultados de búsqueda del blog se insertarán aquí -->
+        </div>
+        <button id="add-post-btn" class="btn btn-primary">Añadir Nuevo Artículo</button>
+      </div>
+      <div id="blog-editor-container" class="product-editor-container">
+        <div class="editor-placeholder">
+          <p>Busca un artículo para editar o haz clic en "Añadir Nuevo Artículo" para empezar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Gestión de Tareas -->
+    <div id="tasks-panel" class="management-section" style="display: none;">
+      <h2>Gestión de Tareas (To-Do List)</h2>
+      <div class="actions-bar" style="position: relative;">
+        <input type="text" id="task-search-input" class="search-input"
+          placeholder="Buscar por título o notas...">
+        <div id="task-search-results-container" class="search-results-dropdown" style="display: none;">
+          <!-- Los resultados de búsqueda de tareas se insertarán aquí -->
+        </div>
+        <button id="add-task-btn" class="btn btn-primary">Añadir Nueva Tarea</button>
+      </div>
+      <div id="task-board-container" class="task-board-container">
+        <!-- El tablero Kanban se renderizará aquí dinámicamente -->
+      </div>
+    </div>
+
+    <!-- Panel de Casa de Cambio (NUEVO) -->
+    <div id="rates-panel" class="management-section" style="display: none;">
+      <div class="exchange-dashboard-container">
+        <!-- El Pizarrón Principal -->
+        <div id="exchange-board" class="exchange-board">
+          <div class="exchange-board-placeholder">
+            <div class="placeholder-icon">💡</div>
+            <h2>Bienvenido a la Casa de Cambio</h2>
+            <p>Selecciona una herramienta del panel lateral para comenzar.</p>
+          </div>
+        </div>
+
+        <!-- Panel de Lanzadores (Widgets) -->
+        <div class="exchange-launcher-panel">
+          <div class="launcher-card" data-tool="operational-rates">
+            <div class="launcher-icon">⚙️</div>
+            <span class="launcher-text">Tasas Operativas</span>
+          </div>
+          <div class="launcher-card" data-tool="international-rates">
+            <div class="launcher-icon">🌍</div>
+            <span class="launcher-text">Tasas Oficiales</span>
+          </div>
+          <!-- Aquí irán las futuras tarjetas... -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de Marketing Digital -->
+    <div id="marketing-panel" class="management-section" style="display: none;">
+      <h2>Herramientas de Marketing Digital</h2>
+      <div class="dashboard-tools-wrapper" style="border-top: none; padding-top: 1rem;">
+        <!-- Generador de Enlaces de Producto -->
+        <div class="recalculator-panel" style="flex-basis: 100%;">
+          <h4><span class="recalculator-icon">🔗</span> Generador de Enlaces Directos a Productos</h4>
+          <!-- Contenedor relativo para posicionar los resultados -->
+          <div class="form-group" style="width: 100%; position: relative;">
+            <input type="text" id="marketing-product-search" class="search-input with-icon" style="max-width: none;" placeholder="Buscar producto por nombre o ID...">
+            <!-- El modal de resultados ahora es un div simple que se mostrará aquí -->
+            <div id="marketing-search-results-container" class="search-results-dropdown" style="display: none;">
+              <!-- Los resultados se insertarán aquí -->
+            </div>
+          </div>
+          <!-- NUEVO: Contenedor para la vista previa y acciones -->
+          <div id="marketing-product-selected-area" class="marketing-selected-area" style="display: none;">
+            <div class="marketing-product-preview">
+              <img id="marketing-product-preview-img" src="" alt="Vista previa del producto">
+              <div class="marketing-product-preview-info">
+                <h5 id="marketing-product-preview-name">Nombre del Producto</h5>
+                <span id="marketing-product-preview-price">Precio</span>
+              </div>
+            </div>
+            <div class="form-group" style="width: 100%;">
+              <label for="marketing-generated-url">Enlace generado:</label>
+              <input type="text" id="marketing-generated-url" readonly>
+            </div>
+            <button id="marketing-copy-url-btn" class="btn btn-secondary">Copiar Enlace</button>
+            <button id="marketing-cancel-selection-btn" title="Cancelar selección">&times;</button>
+            <button id="open-social-editor-btn" class="btn btn-primary">Crear Post para Redes</button>
+          </div>
+          <p class="recalculator-note">Usa este enlace en tus publicaciones de Instagram, WhatsApp o cualquier campaña para llevar a tus clientes directamente al producto deseado.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Panel de Configuración de Instalación -->
+    <div id="setup-panel" class="management-section" style="display: none;">
+      <h2>Herramientas de Configuración Inicial</h2>
+      <div class="actions-bar">
+        <button id="import-csv-btn" class="btn btn-info">Importar Productos desde CSV</button>
+        <button id="generate-template-btn" class="btn btn-secondary">Descargar Plantilla CSV</button>
+      </div>
+    </div>
+
+    <!-- Panel de Herramientas de Gestión -->
+    <div id="tools-panel" class="management-section" style="display: none;">
+      <h2>Herramientas de Gestión</h2>
+      <div class="dashboard-tools-wrapper">
+        <!-- Panel de Calculadora Comercial -->
+        <div class="calculator-commercial-panel">
+          <h4><span class="recalculator-icon">🧮</span> Calculadora Comercial</h4>
+          <div class="calculator">
+            <div class="calculator-history-display"></div>
+            <div class="calculator-display">0</div>
+            <div class="calculator-keys">
+              <!-- Fila 1 -->
+              <button class="key--operator" data-action="clear">C</button>
+              <button class="key--operator" data-action="sign">+/-</button>
+              <button class="key--operator" data-action="percent">%</button>
+              <button class="key--operator" data-action="divide">÷</button>
+              <!-- Fila 2-5 -->
+              <button>7</button> <button>8</button> <button>9</button> <button class="key--operator" data-action="multiply">&times;</button>
+              <button>4</button> <button>5</button> <button>6</button> <button class="key--operator" data-action="subtract">-</button>
+              <button>1</button> <button>2</button> <button>3</button> <button class="key--operator" data-action="add">+</button>
+              <button class="key--zero">0</button> <button data-action="decimal">.</button> <button class="key--equal" data-action="calculate">=</button>
+            </div>
+          </div>
+        </div>
+        <!-- Panel de Recalculadora de Precios -->
+        <div class="recalculator-panel">
+          <h4><span class="recalculator-icon">🔄</span> Recalculadora Rápida de Precios</h4>
+          <div class="form-group">
+            <label for="exchange-rate">Tasa de Cambio (1 USD = X VES):</label>
+            <input type="number" id="exchange-rate" step="0.01" placeholder="Ej: 36.50">
+          </div>
+          <div class="form-group">
+            <label for="rounding-option">Redondear a:</label>
+            <select id="rounding-option">
+              <option value="none">Sin redondeo</option>
+              <option value="integer" selected>Entero más cercano</option>
+              <option value="up5">Múltiplo de 5 (hacia arriba)</option>
+            </select>
+          </div>
+          <button id="recalculate-prices-btn" class="btn btn-secondary">Recalcular Precios</button>
+          <p class="recalculator-note">Esta acción actualizará los precios de TODOS los productos en memoria. Recuerda generar el archivo <code>data.js</code> para guardar los cambios.</p>
+        </div>
+
+        <!-- Panel de Conversor de Moneda -->
+        <div class="currency-converter-panel">
+          <h4><span class="recalculator-icon">💱</span> Conversor Rápido</h4>
+          <div class="form-group">
+            <label for="converter-exchange-rate">Tasa de Cambio para Conversión:</label>
+            <input type="number" id="converter-exchange-rate" step="0.01" placeholder="Ej: 37.10">
+          </div>
+          <div class="converter-controls">
+            <div class="form-group">
+              <label for="usd-input">Dólares (USD)</label>
+              <input type="number" id="usd-input" placeholder="0.00">
+            </div>
+            <div class="converter-arrow">⇄</div>
+            <div class="form-group">
+              <label for="ves-input">Bolívares (VES)</label>
+              <input type="number" id="ves-input" placeholder="0.00">
+            </div>
+          </div>
+          <p class="recalculator-note">Introduce un valor en USD o VES para convertir con la tasa de arriba.</p>
+        </div>
+
+        <!-- Panel de Ajuste de Precios Individual -->
+        <div class="recalculator-panel" style="border-color: #8e44ad;">
+          <h4><span class="recalculator-icon">🎯</span> Ajuste de Precio Individual</h4>
+          <div class="inflation-adjuster-content">
+            <!-- Controles de tasas para el ajuste individual -->
+            <div class="form-group"><label for="individual-ref-rate">Tasa Ref:</label><input type="number" id="individual-ref-rate" step="any" placeholder="Ej: 1.5"></div>
+            <div class="form-group"><label for="individual-var-rate">Tasa Var:</label><input type="number" id="individual-var-rate" step="any" placeholder="Ej: 2.1"></div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <div style="display: flex; gap: 1rem; align-items: center;">
+                <input type="radio" id="individual-use-ref-rate" name="individual-inflation-rate-type" value="ref" checked><label for="individual-use-ref-rate">Usar Tasa Ref</label>
+                <input type="radio" id="individual-use-var-rate" name="individual-inflation-rate-type" value="var"><label for="individual-use-var-rate">Usar Tasa Var</label>
+              </div>
+            </div>
+            <div class="form-group"><label for="individual-bcv-rate">Tasa BCV:</label><input type="number" id="individual-bcv-rate" step="any" placeholder="Ej: 36.58"></div>
+            <div class="form-group">
+              <label for="individual-inflation-rounding-option">Redondeo:</label>
+              <select id="individual-inflation-rounding-option">
+                <option value="twoDecimals" selected>2 Decimales</option>
+                <option value="integer">Entero Superior</option>
+              </select>
+            </div>
+            <!-- Buscador y resultados del ajuste individual -->
+            <div class="form-group" style="grid-column: 1 / -1; position: relative; border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1rem;">
+              <label for="inflation-product-search">Buscar producto para ajustar:</label>
+              <input type="text" id="inflation-product-search" class="search-input with-icon" placeholder="Buscar por nombre o ID...">
+              <div id="inflation-search-results-container" class="search-results-dropdown" style="display: none;"></div>
+            </div>
+            <div id="inflation-individual-adjustment-area" style="display: none; grid-column: 1 / -1; margin-top: 0.5rem;">
+              <p><strong>Producto:</strong> <span id="inflation-product-name"></span> | <strong>Precio Actual:</strong> $<span id="inflation-current-price"></span></p>
+              <p style="font-weight: bold;"><strong>Nuevo Precio Calculado:</strong> $<span id="inflation-new-price" style="color: #27ae60; font-size: 1.2em;"></span></p>
+              <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                <button id="cancel-individual-adjustment-btn" class="btn btn-secondary" style="flex-grow: 1;">Cancelar / Nueva Búsqueda</button>
+                <button id="apply-individual-adjustment-btn" class="btn btn-primary" style="flex-grow: 2;">Aplicar Nuevo Precio</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Ajuste de Precios Masivo -->
+        <div class="recalculator-panel" style="border-color: #f39c12;">
+          <h4><span class="recalculator-icon">🚀</span> Ajuste de Precios Masivo</h4>
+          <div class="inflation-adjuster-content">
+              <div class="form-group">
+                  <label for="ref-rate">Tasa Referencial:</label>
+                  <input type="number" id="ref-rate" step="any" placeholder="Ej: 1.5">
+              </div>
+              <div class="form-group">
+                  <label for="var-rate">Tasa Variable:</label>
+                  <input type="number" id="var-rate" step="any" placeholder="Ej: 2.1">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Tasa a Utilizar para el cálculo:</label>
+                  <div style="display: flex; gap: 1rem; align-items: center; padding-top: 0.5rem;">
+                      <input type="radio" id="use-ref-rate" name="inflation-rate-type" value="ref" checked><label for="use-ref-rate">Usar Tasa Referencial</label>
+                      <input type="radio" id="use-var-rate" name="inflation-rate-type" value="var"><label for="use-var-rate">Usar Tasa Variable</label>
+                  </div>
+              </div>
+              <div class="form-group"><label for="bcv-rate">Tasa Oficial (USD BCV):</label><input type="number" id="bcv-rate" step="any" placeholder="Ej: 36.58"></div>
+              <div class="form-group">
+                  <label for="inflation-rounding-option">Redondear Precio Final:</label>
+                  <select id="inflation-rounding-option">
+                      <option value="twoDecimals" selected>Dos decimales (Ej: 12.50)</option>
+                      <option value="integer">Entero superior (Ej: 13.00)</option>
+                  </select>
+              </div>
+              <button id="adjust-prices-inflation-btn" class="btn btn-warning">Ajustar TODOS los Precios (Masivo)</button>
+              <p class="recalculator-note">Esta acción recalculará el precio de TODOS los productos en memoria. Recuerda generar el archivo <code>data.js</code> para guardar los cambios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal para Añadir/Editar Producto -->
+  <div id="product-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2 id="modal-title">Añadir Producto</h2>
+      <form id="product-form" novalidate>
+        <div class="form-layout-container">
+          <!-- Columna 1 y 2: Datos -->
+          <div class="form-data-section">
+            <input type="hidden" id="product-id">
+            <div class="form-group full-width">
+              <label for="product-name">Nombre:</label>
+              <input type="text" id="product-name" required>
+            </div>
+            <div class="form-group">
+              <label for="product-id-display">ID Producto:</label>
+              <input type="text" id="product-id-display" disabled>
+            </div>
+            <div class="form-group">
+              <label for="product-code">Código (SKU):</label>
+              <input type="text" id="product-code" placeholder="Ej: 00100100101001">
+            </div>
+            <div class="form-group">
+              <label for="product-category">Categoría:</label>
+              <select id="product-category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="product-price">Precio:</label>
+              <input type="number" id="product-price" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="product-stock">Stock (Inventario):</label>
+              <input type="number" id="product-stock" step="1" placeholder="Cantidad disponible">
+            </div>
+            <div class="form-group">
+              <label for="product-collection">Colección:</label>
+              <input type="text" id="product-collection" placeholder="Ej: 2025">
+            </div>
+            <div class="form-group">
+              <label for="product-materials">Materiales (separados por coma):</label>
+              <input type="text" id="product-materials" placeholder="Ej: Plástico, Metal, Vidrio">
+            </div>
+            <div class="form-group full-width">
+              <label for="product-description">Descripción:</label>
+              <textarea id="product-description" rows="4"></textarea>
+            </div>
+            <div class="form-group form-group-checkbox">
+              <input type="checkbox" id="product-isActive">
+              <label for="product-isActive">Producto Activo (visible en el catálogo)</label>
+            </div>
+            <div class="form-group form-group-checkbox">
+              <input type="checkbox" id="product-allowBackorder">
+              <label for="product-allowBackorder">Permitir preventa (vender sin stock)</label>
+            </div>
+          </div>
+          <!-- Columna 3: Imágenes -->
+          <div class="form-images-section">
+            <div class="image-manager">
+              <h4>Imágenes del Producto</h4>
+              <p class="image-manager-desc">Añade URLs o selecciona archivos locales.</p>
+              <div id="product-images-preview" class="image-preview-grid"></div>
+              <input type="text" id="product-image-url" class="image-input" placeholder="Pegar URL y presionar Enter">
+              <input type="file" id="product-image-upload" class="image-upload-input" multiple accept="image/*"
+                style="display:none;">
+              <label for="product-image-upload" class="btn btn-secondary">Seleccionar Archivos...</label>
+            </div>
+            <div class="image-manager">
+              <h4>Imágenes de Colores</h4>
+              <div id="product-colors-preview" class="image-preview-grid"></div>
+              <input type="text" id="product-color-url" class="image-input" placeholder="Pegar URL y presionar Enter">
+              <input type="file" id="product-color-upload" class="image-upload-input" multiple accept="image/*"
+                style="display:none;">
+              <label for="product-color-upload" class="btn btn-secondary">Seleccionar Archivos...</label>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary form-save-button">Guardar Producto</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Añadir/Editar Categoría -->
+  <div id="category-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+      <span class="close-button category-modal-close">&times;</span>
+      <h2 id="category-modal-title">Añadir Categoría</h2>
+      <form id="category-form" novalidate>
+        <input type="hidden" id="category-id">
+        <div class="form-group full-width">
+          <label for="category-name">Nombre Clave (sin espacios, ej: 'limpieza'):</label>
+          <input type="text" id="category-name" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="category-description">Descripción (ej: 'Limpieza y Organización'):</label>
+          <input type="text" id="category-description" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="category-image">URL de la Imagen del Icono (Ej: ./images/categorias_iconos/icono.webp):</label>
+          <div class="input-with-button">
+            <input type="text" id="category-image" placeholder="Pega una URL o selecciona un archivo">
+            <input type="file" id="category-image-upload" accept="image/*" style="display:none;">
+            <label for="category-image-upload" class="btn btn-secondary">Seleccionar...</label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar Categoría</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Añadir/Editar Artículo del Blog -->
+  <div id="blog-post-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close-button blog-modal-close">&times;</span>
+      <h2 id="blog-modal-title">Añadir Artículo</h2>
+      <form id="blog-post-form" novalidate>
+        <!-- Usamos el mismo layout que el modal de productos para consistencia -->
+        <div class="form-layout-container blog-form-layout">
+          <!-- Columna Izquierda: Metadatos del Post -->
+          <div class="form-data-section blog-meta-section">
+            <input type="hidden" id="post-id">
+            <div class="form-group full-width"><label for="post-title">Título:</label><input type="text" id="post-title" required></div>
+            <div class="form-group"><label for="post-author">Autor:</label><input type="text" id="post-author" required></div>
+            <div class="form-group"><label for="post-date">Fecha (YYYY-MM-DD):</label><input type="date" id="post-date" required></div>
+            <div class="form-group full-width"><label for="post-image-url">URL de la Imagen:</label><input type="text" id="post-image-url" placeholder="Ej: https://picsum.photos/seed/..."></div>
+            <div class="form-group full-width"><label for="post-tags">Tags (separados por coma):</label><input type="text" id="post-tags" placeholder="Ej: Hogar, Bienestar, Finanzas"></div>
+            <div class="form-group full-width"><label for="post-excerpt">Extracto (Resumen corto):</label><textarea id="post-excerpt" rows="3" required></textarea></div>
+          </div>
+          <!-- Columna Derecha: Contenido Principal del Post -->
+          <div class="form-content-section">
+            <div class="form-group full-width form-group-stretch">
+              <label for="post-content">Contenido Completo (HTML permitido):</label>
+              <textarea id="post-content" required></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary form-save-button">Guardar Artículo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para Añadir/Editar Tarea -->
+  <div id="task-modal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 800px;">
+      <span class="close-button task-modal-close">&times;</span>
+      <h2 id="task-modal-title">Nueva Tarea</h2>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id">
+        <div class="form-group full-width">
+          <label for="task-title">Título de la Tarea:</label>
+          <input type="text" id="task-title" required>
+        </div>
+        <div class="form-group">
+          <label for="task-status">Estado:</label>
+          <select id="task-status">
+            <option value="Pendiente">Pendiente</option>
+            <option value="En Progreso">En Progreso</option>
+            <option value="Completado">Completado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="task-priority">Prioridad:</label>
+          <select id="task-priority">
+            <option value="Baja">Baja</option>
+            <option value="Media" selected>Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="task-start-date">Fecha de Inicio (Opcional):</label>
+          <input type="date" id="task-start-date">
+        </div>
+        <div class="form-group">
+          <label for="task-due-date">Fecha de Vencimiento (Opcional):</label>
+          <input type="date" id="task-due-date">
+        </div>
+        <div class="form-group full-width">
+          <label for="task-notes">Notas Adicionales:</label>
+          <textarea id="task-notes" rows="8"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Guardar Tarea</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para el Editor de Posts Sociales -->
+  <div id="social-post-editor-modal" class="modal" style="display: none;">
+    <div class="social-post-modal-content">
+      <button id="social-post-modal-close" class="close-button">&times;</button>
+      <div class="social-post-modal-header">
+        <h3><span class="recalculator-icon">🎨</span> Editor de Posts para Redes Sociales</h3>
+      </div>
+      <div class="social-post-editor-body">
+        <!-- Columna de Vista Previa -->
+        <div class="social-post-preview-pane">          
+          <canvas id="social-post-canvas"></canvas>
+        </div>
+        <!-- Columna de Controles -->
+        <div class="social-post-controls-pane">
+          <div class="form-group">
+            <label for="social-platform-select">Formato de Publicación:</label>
+            <select id="social-platform-select" class="search-input">
+              <option value="instagram-post">Instagram Post (1080x1080)</option>
+              <option value="instagram-story">Instagram Story (1080x1920)</option>
+              <option value="facebook-post">Facebook Post (1200x630)</option>
+              <option value="whatsapp-status">WhatsApp Status (1080x1920)</option>
+              <option value="pinterest-pin">Pinterest Pin (1000x1500)</option>
+              <option value="tiktok-video">TikTok Video (1080x1920)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="social-template-select">Plantilla de Fondo:</label>
+            <select id="social-template-select" class="search-input">
+              <!-- Opciones se llenarán dinámicamente -->
+            </select>
+          </div>
+          <!-- Nueva sección de personalización -->
+          <div class="design-customization-section">
+            <h4>Personalización de Diseño</h4>
+            <div class="color-picker-grid">
+              <div class="color-picker-card"><label for="social-bg-color">Fondo</label><input type="color" id="social-bg-color" value="#FFFFFF"></div>
+              <div class="color-picker-card"><label for="social-text-color">Título</label><input type="color" id="social-text-color" value="#333333"></div>
+              <div class="color-picker-card"><label for="social-price-color">Precio</label><input type="color" id="social-price-color" value="#FFFFFF"></div>
+              <div class="color-picker-card"><label for="social-price-bg-color">Fondo Precio</label><input type="color" id="social-price-bg-color" value="#e74c3c"></div>
+              <div class="color-picker-card"><label for="social-url-color">URL</label><input type="color" id="social-url-color" value="#666666"></div>
+            </div>
+          </div>
+          <div class="form-group form-group-stretch"><label for="social-post-text">Texto Sugerido:</label><textarea id="social-post-text" rows="10" placeholder="El texto del post aparecerá aquí..."></textarea></div>
+          <div class="social-post-actions"><button id="social-copy-text-btn" class="btn btn-secondary" disabled>Copiar Texto</button><button id="social-download-image-btn" class="btn btn-success" disabled>Descargar Imagen</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    ORDEN DE CARGA CORRECTO Y DEFINITIVO:
+    1. Cargar datos de la tienda (productos, blog, config de cliente).
+    2. Cargar datos propios del Dashboard (plantillas, config del dashboard).
+    3. Cargar librerías externas.
+    4. Cargar el script principal del dashboard, que usará todo lo anterior.
+  -->
+  <script src="../data/data.js"></script>
+  <script src="../data/data-blog.js"></script>
+  <script src="../data/config.js"></script>
+  <script src="./data/data-tasks.js"></script>
+  <script src="./data/data-rates.js"></script>
+  <script src="./data/data-templates.js"></script>
+  <script src="./data/dashboard-config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+
+</html>

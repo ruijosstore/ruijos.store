@@ -1,0 +1,101 @@
+/* styles/more-menu.css */
+
+/* El panel lateral para "Más" opciones */
+.more-menu-panel {
+  position: fixed;
+  top: 0;  
+  right: -100%; /* Inicia fuera de la pantalla a la derecha */
+  width: 280px;
+  height: 100%;  
+  z-index: 1002; /* Por encima del menú inferior */
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Clase que se añade con JS para mostrar el panel */
+.more-menu-panel.open {
+  right: 0; /* Se desliza a la vista */
+}
+
+.more-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-secondary, #a97c50); /* Tono más claro para el borde */
+}
+
+.more-menu-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--color-surface, #fff); /* Texto blanco como en el menú inferior */
+}
+
+.more-menu-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-secondary, #555); /* Gris plomo */
+  color: var(--color-surface, #fff); /* Icono/letra en blanco */
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.more-menu-close-btn:hover {
+  background-color: var(--color-primary, #333);
+}
+
+.more-menu-close-btn img {
+  width: 18px;
+  height: 18px;
+  filter: invert(1); /* Asegura que el SVG sea blanco */
+}
+
+.more-menu-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: auto; /* Empuja los enlaces hacia abajo */
+  display: flex;
+  flex-direction: column-reverse; /* Ordena los elementos de abajo hacia arriba */
+  padding-bottom: 2rem; /* Espacio en la parte inferior */
+}
+
+.more-menu-links a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  color: var(--color-surface, #fff); /* Texto de los enlaces en blanco */
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.more-menu-links a:hover {
+  background-color: var(--color-secondary, #a97c50); /* Hover sutil */
+}
+
+.more-menu-icon {
+  width: 24px;
+  height: 24px; /* Mantenemos el tamaño original para no desbalancear */
+  background-color: var(--color-surface, #fff); /* Fondo blanco */
+  border-radius: 50%; /* Contenedor redondo */
+  padding: 4px; /* Espacio interno para que el ícono respire */
+  /* filter: invert(1); <-- Eliminado para que el ícono sea negro */
+}
+
+/* Contenedor interno para la animación de deslizamiento */
+.more-menu-content {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-primary, #8B5C2A); /* Mismo color que el menú inferior */
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,101 @@
+/* styles/content-renderer.css */
+/* Estilos para el motor de contenido genérico */
+
+.content-viewer-container {
+  display: grid;
+  grid-template-areas:
+    "categories"
+    "list"
+    "detail";
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .content-viewer-container {
+    grid-template-columns: 300px 1fr;
+    grid-template-areas:
+      "categories categories"
+      "list detail";
+  }
+}
+
+.content-category-bar {
+  grid-area: categories;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.content-category-button {
+  padding: 10px 20px;
+  border: 1px solid var(--color-border, #ddd);
+  background-color: var(--color-background, #f9f9f9);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.content-category-button:hover {
+  background-color: var(--color-border, #e9e9e9);
+}
+
+.content-category-button.active {
+  background-color: var(--color-primary, #8B5C2A);
+  color: var(--color-surface, white);
+  border-color: var(--color-primary, #8B5C2A);
+}
+
+.content-list-grid {
+  grid-area: list;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.content-item-card {
+  background: var(--color-surface, #fff);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.content-item-card:hover {
+  transform: translateY(-5px);
+}
+.content-item-text-wrapper {
+  padding: 15px;
+}
+.content-item-image {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.content-item-title {
+  font-size: 1.1rem;
+  padding: 10px 15px 5px 15px; /* Padding original para tarjetas con imagen */
+}
+.content-item-excerpt {
+  font-size: 0.9rem;
+  color: var(--color-textSecondary, #666);
+  padding: 0 15px 15px 15px;
+}
+/* Ajuste para tarjetas que solo tienen texto */
+.content-item-text-wrapper .content-item-title {
+  padding: 0;
+}
+
+.content-detail-view {
+  grid-area: detail;
+  /* Los estilos de .article-container pueden ser migrados aquí */
+}
+
+.content-detail-text-wrapper {
+  padding: 20px;
+  background-color: var(--color-surface, #fff);
+  border-radius: 8px;
+}
+/* ... (migrar estilos de .article-title, .article-body, etc. a clases .content-detail-*) */

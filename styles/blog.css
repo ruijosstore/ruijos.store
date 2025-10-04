@@ -1,0 +1,479 @@
+/* styles/blog.css */
+
+/* ========================================
+   ESTILOS BASE Y DE ESCRITORIO (PC)
+   ======================================== */
+
+/* --- Contenedor Principal del Micro Blog --- */
+.blog-section {
+  width: 100%;
+  min-height: 100vh; /* Altura mínima, pero puede crecer */
+  height: auto; /* Altura automática basada en el contenido */
+  background-color: var(--color-background, #E9D5C4); /* Un tono arena cálido, inspirado en el ocaso */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow-y: auto; /* Permite el scroll si es necesario */
+  padding: 2rem 1rem; /* Padding por defecto */
+}
+
+.blog-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Cabecera del Micro Blog --- */
+.micro-blog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0; /* Padding superior e inferior minimizado */
+  width: 100%;
+  margin-bottom: 1rem; /* Margen inferior reducido */
+}
+
+/* Título del Blog */
+.micro-blog-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--color-secondary, #6F4E37); /* Tono café suave */
+  margin: 0;
+}
+
+/* Barra de Búsqueda */
+.blog-search-input {
+  border: 1px solid transparent; /* Borde transparente por defecto */
+  background-color: var(--color-secondary, #6F4E37); /* Color café de fondo */
+  border-radius: 20px;
+  padding: 10px 15px 10px 40px;
+  font-size: 1rem;
+  color: var(--color-surface, #fff); /* Color de texto blanco */
+  width: 300px;
+  transition: all 0.3s ease;
+  /* Icono de búsqueda en color blanco */
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: 15px center;
+  margin-left: auto; /* ¡AQUÍ ESTÁ EL CAMBIO! Lo empuja a la derecha */
+}
+
+.blog-search-input:focus {
+  outline: none;
+  border-color: var(--color-primary, #a98c71); /* Borde más visible al hacer foco */
+  box-shadow: 0 0 8px var(--color-primary, #6F4E37)33; /* Sombra más sutil */
+}
+
+.blog-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.7); /* Placeholder en blanco semitransparente */
+}
+
+/* --- Sección del Artículo Destacado --- */
+.blog-featured-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 0.5rem; /* Espacio minimizado */
+  width: 100%;
+  background-color: var(--color-secondary, #6F4E37); /* <<-- ¡COLOR MOVIDO AQUÍ! */
+  padding: 2rem;
+  border-radius: 12px;
+  box-sizing: border-box; /* Asegura que el padding no altere el tamaño total */
+}
+/* --- Columna Izquierda: Artículo Destacado --- */
+.featured-post {
+  flex: 1 1 calc(70% - 1rem); /* Ampliamos al 70% */
+  background-color: var(--color-surface, #fff); /* Tono marfil, más cálido y suave */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: row; /* ¡AQUÍ! Ponemos las columnas una al lado de la otra */
+  height: 55vh; /* ¡AQUÍ! Usamos 'height' para forzar el tamaño y que el scroll funcione */
+}
+/* --- Animación para el artículo destacado --- */
+.featured-post.fade-in {
+  animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.featured-post-image {
+  flex: 0 0 45%; /* La imagen ocupa el 45% del ancho y no se encoge */
+  width: 45%;
+  height: 100%; /* La imagen ocupa toda la altura de su contenedor */
+  object-fit: cover;
+}
+
+/* ¡NUEVO! Creamos un contenedor para todo el texto */
+.featured-post-text-wrapper {
+  flex: 1 1 55%; /* Mantenemos la proporción interna, pero el contenedor padre es más grande */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* ¡LA CLAVE! Esconde el desbordamiento para que el scroll interno funcione */
+  padding: 1.5rem;
+}
+
+.featured-post-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-secondary, #6F4E37);
+  margin: 0 0 0.25rem 0; /* Margen inferior minimizado */
+  line-height: 1.3;
+  flex-shrink: 0; /* Evita que el título se encoja */
+}
+
+.featured-post-content {
+  overflow-y: auto; /* El scroll ahora está solo en el contenido */
+  flex-grow: 1; /* Permite que el contenido se expanda y empuje los metadatos hacia abajo */
+  padding-right: 1rem; /* Espacio para la barra de scroll */
+}
+
+.featured-post-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; 
+  color: var(--color-textSecondary, #a98c71);
+  border-bottom: 1px solid var(--color-border, #D5C5B8); /* Borde inferior */
+  padding-bottom: 0.5rem; /* Padding inferior mínimo */
+  margin-bottom: 0.5rem; /* Espacio mínimo antes del contenido */
+  flex-shrink: 0; /* Evita que se encoja */
+}
+
+/* ¡AQUÍ LA SOLUCIÓN! Aplicamos el tamaño de fuente directamente a los spans */
+.featured-post-meta span {
+  font-size: 0.7rem; /* Un tamaño legible pero discreto */
+}
+
+/* --- Columna Derecha: Barra Lateral --- */
+.featured-sidebar {
+  flex: 1 1 calc(30% - 1rem); /* Reducimos al 30% */
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-sidebar-title {
+  font-size: 1.1rem; /* Reducimos un 10% */
+  font-weight: 600;
+  color: var(--color-surface, #fff); /* <<-- ¡AQUÍ ESTÁ EL CAMBIO! */
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-separator {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3); /* <<-- AJUSTE: Borde blanco semitransparente */
+  margin-bottom: 1.5rem;
+}
+
+.recent-posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.recent-post-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.recent-post-item-thumb {
+  width: 60px; /* Ajustamos a 60x60 para un círculo perfecto */
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%; /* Hacemos la imagen redonda */
+  flex-shrink: 0; /* Evita que la imagen se encoja */
+  font-size: 0.7rem; /* Texto alternativo más pequeño */
+  color: var(--color-textSecondary, #888);
+}
+
+.recent-post-item-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.recent-post-item-title {
+  font-size: 0.8rem; /* Reducimos un 10% */
+  font-weight: 600;
+  color: var(--color-surface, #fff); /* <<-- AJUSTE: Texto blanco para contraste */
+  margin: 0 0 0.2rem 0; /* Margen inferior minimizado */
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.recent-post-item-title:hover, .recent-post-item:hover .recent-post-item-title {
+  color: var(--color-primary, #E9D5C4); /* <<-- AJUSTE: Color arena claro para el hover */
+}
+
+.recent-post-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; 
+  align-items: center;  
+  color: rgba(255, 255, 255, 0.7); /* <<-- AJUSTE: Texto blanco semitransparente */
+}
+
+/* ¡AQUÍ LA SOLUCIÓN! Aplicamos el tamaño de fuente directamente a los spans */
+.recent-post-item-meta span {
+  font-size: 0.6rem; /* Tamaño de fuente minimizado */
+}
+
+/* Mensaje para cuando no hay resultados de búsqueda */
+.blog-no-results {
+  color: var(--color-text-secondary, #a98c71);
+  font-style: italic;
+  padding: 1rem;
+}
+/* --- Contenedor de las Tarjetas del Blog --- */
+/* Se ajusta para las nuevas micro-tarjetas */
+.blog-posts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Ancho ampliado para mejor legibilidad */
+  gap: 0.5rem; /* Espaciado minimizado entre tarjetas */
+  width: 100%;
+  overflow-y: auto; /* Permite scroll si hay muchos artículos */
+  padding: 0.25rem 0.5rem; /* Padding vertical minimizado */
+}
+
+/* --- Micro-Tarjeta Individual --- */
+.micro-post-card {
+  background-color: var(--color-primary, #8B5C2A); /* <<-- ¡AQUÍ ESTÁ EL CAMBIO! */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex; /* Usaremos flexbox para todo el layout */
+  flex-direction: column; /* El contenido general va en columna */
+  padding: 0.75rem 0.75rem 0.3rem; /* Padding: 0.75rem (top), 0.75rem (lados), 0.3rem (bottom) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.micro-post-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px var(--color-secondary, #6F4E37)26;
+}
+
+/* Contenedor para la parte superior (Imagen + Título) */
+.micro-post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* Espacio entre imagen y título minimizado */
+  margin-bottom: 0.5rem; /* Margen inferior minimizado */
+}
+
+.micro-post-image {
+  width: 32px; /* Tamaño de imagen reducido */
+  height: 32px;
+  aspect-ratio: 1 / 1; /* Proporción cuadrada como pediste */
+  object-fit: cover;
+  font-size: 0.75rem; /* Texto alternativo pequeño */
+  color: var(--color-textSecondary, #888);
+  border-radius: 4px; /* Hacemos la imagen cuadrada con bordes suaves */
+  flex-shrink: 0; /* Evita que la imagen se encoja */
+}
+
+.micro-post-content {
+  /* Eliminamos los estilos de layout de este contenedor, ahora es solo un wrapper */
+  padding: 0;
+}
+
+.micro-post-title {
+  font-size: 0.8rem; /* Tamaño de fuente ajustado */
+  font-weight: 600;
+  color: var(--color-surface, #fff); /* <<-- AJUSTE: Texto blanco para contraste */
+  margin: 0;
+  line-height: 1.2; /* Interlineado más compacto */
+}
+
+.micro-post-meta {
+  margin-top: auto;
+  padding-top: 0.3rem; /* Padding superior minimizado */
+  border-top: 1px solid rgba(255, 255, 255, 0.3); /* <<-- AJUSTE: Borde blanco semitransparente */
+  font-size: 0.65rem; /* Tamaño de fuente minimizado */
+  color: rgba(255, 255, 255, 0.8); /* <<-- AJUSTE: Texto blanco semitransparente */
+  display: flex; /* Activamos flexbox */
+  flex-direction: row; /* Elementos en fila */
+  justify-content: space-between; /* Uno a cada extremo */
+}
+
+/* Hacemos la regla más específica para que anule los estilos globales */
+.micro-post-meta .micro-post-author,
+.micro-post-meta .micro-post-date {
+  font-size: 0.65rem;
+}
+
+/* --- Estilos para el Scrollbar del Oasis --- */
+/* Para navegadores Webkit (Chrome, Safari) */
+.featured-post-content::-webkit-scrollbar,
+.blog-posts-container::-webkit-scrollbar {
+  width: 6px; /* Ancho del scrollbar */
+}
+
+.featured-post-content::-webkit-scrollbar-track,
+.blog-posts-container::-webkit-scrollbar-track {
+  background: var(--color-border, #D5C5B8)4D; /* Fondo de la pista con transparencia */
+}
+
+.featured-post-content::-webkit-scrollbar-thumb,
+.blog-posts-container::-webkit-scrollbar-thumb {
+  background-color: var(--color-secondary, #a98c71); /* Color del pulgar del scroll */
+  border-radius: 3px; /* Bordes redondeados */
+}
+
+/* --- Paginación del Blog --- */
+.blog-pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0; /* Reducimos aún más el padding superior */
+}
+
+.pagination-btn {
+  background-color: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #D5C5B8);
+  color: var(--color-secondary, #6F4E37);
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: var(--color-secondary, #6F4E37);
+  color: var(--color-surface, white);
+}
+
+.pagination-btn.active {
+  background-color: var(--color-secondary, #6F4E37);
+  color: var(--color-surface, white);
+  font-weight: bold;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* ========================================
+   AJUSTES RESPONSIVE (MÓVIL)
+   ======================================== */
+
+@media (max-width: 1024px) {
+  /* En tablets y móviles, permitimos que el blog ocupe el espacio que necesite */
+  .blog-section {
+    height: auto;
+    min-height: 100vh; /* Asegura que al menos ocupe toda la pantalla */
+    overflow-y: auto; /* Permite el scroll vertical */
+  }
+}
+
+@media (max-width: 900px) {
+  .blog-featured-section {
+    flex-direction: column;
+  }
+  .blog-posts-container {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Ajuste para tablet */
+  }
+  .featured-post {
+    flex-direction: column;
+    height: auto; /* Reseteamos la altura en móvil */
+  }
+  .featured-sidebar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+  }
+  /* 2. Imagen más pequeña, cuadrada y con bordes rectos */
+  .featured-post-image {
+    width: 100%; /* La imagen vuelve a ocupar todo el ancho */
+    height: 200px; /* Le damos una altura fija en móvil */
+    aspect-ratio: 1 / 1;
+    border-radius: 0; /* Bordes cuadrados */
+  }
+  .featured-post-title {
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+  /* 1. Ocultamos autor y fecha en móvil */
+  .featured-post-meta {
+    display: none;
+  }
+  .featured-sidebar-title { font-size: 1.1rem; }
+  /* Le damos espacio a la barra de búsqueda en su posición móvil */
+  .blog-search-input {
+    margin-bottom: 1.5rem;
+  }
+
+  /* Ajustes para la lista de artículos destacados en móvil */
+  .recent-post-item {
+    padding-bottom: 1rem; /* Espacio para la línea separadora */
+    border-bottom: 1px solid var(--color-border, #D5C5B8); /* Línea separadora */
+  }
+  .recent-post-item:last-child {
+    border-bottom: none; /* Quitamos la línea del último elemento */
+  }
+  .recent-post-item-thumb {
+    width: 50px; /* Tamaño mínimo aceptable */
+    height: 50px;
+    border-radius: 15px; /* Bordes redondeados */
+  }
+  .recent-post-item-meta {
+    display: none; /* Ocultamos autor y fecha */
+  }
+  /* Ajuste para la barra de búsqueda cuando está dentro de la sidebar */
+  .featured-sidebar .blog-search-input {
+    width: 100%;
+    margin-bottom: 1rem; /* Espacio entre la búsqueda y el título */
+  }
+}
+
+@media (max-width: 600px) {
+  /* Ajustamos la sección para que ocupe toda la pantalla en móvil */
+  .blog-section {
+    padding: 1rem 0.5rem; /* Menos padding en móvil */
+  }
+  .blog-container {
+    height: auto; /* La altura ya no es fija */
+  }
+  .micro-blog-header {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;    
+    gap: 1.5rem;
+  }
+  .micro-blog-title {
+    text-align: center;
+  }
+  .blog-search-input {
+    width: 100%;
+    max-width: 400px;
+  }
+  .blog-posts-container {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); /* Aún más pequeñas en móvil */
+  }
+
+  .featured-post-image {
+    flex-basis: 200px; /* Altura fija para la imagen en móvil */
+    width: 100%;
+    height: 200px;
+  }
+  .featured-post-content-wrapper {
+    overflow-y: visible; /* Desactivamos el scroll interno en móvil */
+  }
+}

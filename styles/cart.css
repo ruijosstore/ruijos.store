@@ -1,0 +1,403 @@
+/* ========================================
+   CARRITO DE COMPRAS
+   ======================================== */
+/* Botón flotante para abrir el carrito */
+.cart-toggle-button {
+  position: fixed;
+  top: 20px; /* Posición para el botón del carrito */
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-primary, #8B5C2A);
+  color: var(--color-surface, #fff);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  cursor: pointer;
+  z-index: 1002; /* Por encima del menú móvil (1001) y otros elementos */
+  transition: transform 0.2s ease-out, background-color 0.3s ease;
+}
+
+
+.cart-toggle-button:hover {
+  transform: scale(1.1);
+  background-color: var(--color-secondary, #5d3a13);
+}
+
+/* Estilo cuando el carrito está vacío */
+.cart-toggle-button.empty {
+  background-color: var(--color-textSecondary, #888); /* Gris medio */
+}
+
+.cart-toggle-button.empty:hover {
+  background-color: #666; /* Gris más oscuro */
+}
+
+.cart-toggle-button svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+/* Contador de items en el botón */
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--color-error, #d32f2f);
+  color: var(--color-surface, white);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  /*font-weight: bold;*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}
+
+/* Total flotante debajo del botón del carrito */
+.cart-toggle-total {
+  position: absolute;
+  bottom: -10px; /* Sube el elemento para que se superponga */
+  left: -0px; /* Lo mueve hacia la izquierda */
+  transform: none; /* Eliminamos la transformación de centrado */
+  background-color: var(--color-textPrimary, #333);
+  color: var(--color-surface, white);
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 300;
+  white-space: nowrap;
+  opacity: 0; /* Oculto por defecto */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none; /* Para que no interfiera con los clics */
+}
+
+/* --- ESTILO DEFINITIVO PARA BOTÓN FLOTANTE DEL CARRITO --- */
+/* Hacemos que el botón sea inmune al Modo Nocturno */
+body.dark-mode .cart-toggle-button {
+  /* Forzamos el color de fondo oscuro original, ignorando el tema */
+  background-color: #8B5C2A; 
+}
+
+
+/* Aseguramos que el texto del contador y el total sean siempre blancos */
+.cart-count, .cart-toggle-total {
+  color: #fff;
+}
+
+/* Panel lateral del carrito */
+.cart-panel {
+  position: fixed;
+  top: 0;
+  right: -100%; /* Oculto por defecto */
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  background-color: var(--color-surface, #fff);
+  box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: white solid 1px;
+}
+
+.cart-panel.open {
+  right: 0; /* Visible */
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border, #e0e0e0);
+  flex-shrink: 0;
+}
+
+.cart-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.cart-header h3 {
+  margin-right: auto; /* Empuja los botones a la derecha */
+}
+
+.cart-clear-btn {
+  background-color: var(--color-background, #ffebee); /* Fondo rosado claro */
+  border: 1px solid var(--color-error, #e57373); /* Borde rojo suave */
+  color: var(--color-error, #c62828); /* Texto rojo oscuro */
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 10px;
+}
+
+.cart-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-secondary, #555); /* Gris plomo */
+  color: var(--color-surface, #fff); /* Icono/letra en blanco */
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.cart-close-btn img {
+  width: 18px;
+  height: 18px;
+  filter: invert(1); /* Asegura que el SVG sea blanco */
+}
+.cart-close-btn:hover {
+  background-color: var(--color-primary, #333);
+  color: var(--color-surface, #fff);
+}
+
+.cart-items-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0.8rem;
+}
+
+.cart-empty-message {
+  text-align: center;
+  color: var(--color-textSecondary, #888);
+  margin-top: 2rem;
+}
+
+/* --- Estructura del Ítem del Carrito --- */
+.cart-item {
+  display: flex;
+  flex-direction: column; /* Apila el header y el body */
+  gap: 10px; /* Espacio entre header y body */
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border, #f0f0f0);
+}
+.cart-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.cart-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-item-body {
+  display: flex;
+  align-items: center; /* Alinea verticalmente la imagen con los controles */
+  justify-content: space-between; /* Imagen a la izq, controles a la der. */
+}
+
+.cart-item-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--color-background, #f5f5f5);
+  flex-shrink: 0; /* Evita que la imagen se encoja */
+}
+
+.cart-item-details {
+  flex-grow: 1;
+}
+
+.cart-item-name {
+  font-weight: 400;
+}
+
+.cart-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap; /* Permite que los elementos se ajusten en pantallas pequeñas */
+  gap: 10px;
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item-unit-price {
+  font-size: 0.8rem;
+  color: var(--color-textSecondary, #666);
+  text-align: right;
+}
+
+.cart-item-subtotal {
+  font-size: 0.9rem;
+  /*font-weight: bold;*/
+  color: var(--color-textPrimary, #333);
+  text-align: right;
+}
+
+.cart-item-price-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-textSecondary, #888);
+  font-weight: normal;
+}
+
+.cart-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--color-border, #e0e0e0);
+  background-color: var(--color-background, #f8f8f8);
+  flex-shrink: 0;
+}
+
+.cart-subtotal-container {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+/* Botón para finalizar la compra */
+.checkout-button {
+  width: 100%;
+  padding: 12px 20px;
+  margin-top: 10px;
+  background-color: var(--color-success, #25D366); /* Color oficial de WhatsApp */
+  color: var(--color-surface, white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Espacio entre el icono y el texto */
+  -webkit-font-smoothing: antialiased; /* Mejora la legibilidad del texto */
+}
+
+/* Contenedor para los botones de acción del carrito */
+.cart-actions-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Botón para programar la compra */
+.program-button {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--color-primary, #8B5C2A); /* Color de tu marca */
+  color: var(--color-surface, white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-align: center;
+  text-decoration: none;
+}
+
+.program-button:hover {
+  background-color: var(--color-secondary, #5d3a13);
+  transform: scale(1.02);
+}
+
+/* Estilo para el botón de programar cuando está deshabilitado */
+.program-button.disabled {
+  background-color: var(--color-textSecondary, #b0b0b0);
+  color: var(--color-surface, #f5f5f5);
+  cursor: not-allowed;
+  pointer-events: none; /* Evita cualquier interacción con el enlace */
+}
+
+/* Efecto al pasar el mouse (solo si no está deshabilitado) */
+.checkout-button:hover:not(:disabled) {
+  background-color: var(--color-success, #128C7E); /* Un verde más oscuro para el hover */
+  transform: scale(1.02);
+}
+
+/* Estilo cuando el botón está deshabilitado */
+.checkout-button:disabled {
+  background-color: var(--color-textSecondary, #b0b0b0);
+  color: var(--color-surface, #f5f5f5);
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Icono de WhatsApp usando un pseudo-elemento con SVG */
+.checkout-button::before {
+  content: ''; /* Mantenemos el espacio para el ícono */
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill: white;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.521.074-.792.372c-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.289.173-1.413z"></path></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+@media (max-width: 450px) {
+  .cart-panel {
+    max-width: 100%;
+  }
+
+  /* Ajuste para evitar que el menú móvil inferior tape los botones del carrito */
+  #cart-panel {
+    padding-bottom: 65px; /* Espacio para el menú móvil */
+  }
+
+  /* --- Ajustes de tipografía para ítems del carrito en móvil --- */
+  .cart-item-name {
+    font-size: 0.9rem; /* 14.4px. Legible y compacto. */
+  }
+
+  /* --- AJUSTES DE CONDENSACIÓN VERTICAL --- */
+  .cart-item {
+    gap: 0; /* Minimizamos el espacio entre header y body */
+    padding-bottom: 0.5rem; /* Menos padding inferior */
+    margin-bottom: 0.5rem; /* Menos margen inferior */
+  }
+
+  .cart-item-img {
+    width: 45px; /* Reducimos la imagen */
+    height: 45px;
+  }
+
+  .cart-quantity-btn {
+    font-size: 1.2rem; /* Botones grandes y fáciles de tocar. */
+    padding: 2px 8px; /* Reducimos el padding vertical */
+  }
+
+  .cart-quantity-text {
+    font-size: 0.9rem; /* Número de cantidad claro. */
+    padding: 0 6px; /* Menos padding horizontal */
+  }
+
+  .cart-item-price-label {
+    font-size: 0.75rem; /* 12px. Mínimo estándar para etiquetas. */
+    margin-bottom: -2px; /* Juntamos la etiqueta con el valor */
+  }
+
+  .cart-item-price-group span:not(.cart-item-price-label) {
+    font-size: 0.8rem; /* 14px. Mínimo estándar para valores importantes. */
+    font-weight: 400; /* Peso de fuente normal */
+  }
+
+}

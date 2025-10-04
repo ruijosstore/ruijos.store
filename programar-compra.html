@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programar Compra - RUIJOS.Store</title>
+  <link rel="stylesheet" href="./styles/normalize.css" />
+  <link rel="stylesheet" href="./styles/index.css" />
+  <link rel="stylesheet" href="./styles/programar-compra.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <a href="./index.html#shopV2" class="cta-back" title="Volver al Catálogo">
+      <img src="./images/arrow_left.svg" alt="Volver al Catálogo">
+    </a>
+    <div class="page-container header-container">
+      <div class="header-top-row">
+        <div class="logo_div">
+          <a href="./index.html" class="header-logo-link"><img src="./images/logo_gem.store.png" alt="RUIJOS.Store logo" class="header-logo js-logo-img"></a>
+        </div>
+      </div>
+      <h1 class="page-title">Programa tu Compra</h1>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="program-container">
+    <!-- Columna Izquierda: Resumen del Carrito -->
+    <section class="cart-summary-section card-section">
+      <h2 class="section-title">Resumen de tu Pedido</h2>
+      <div id="cart-summary-items" class="cart-summary-items">
+        <!-- Los productos del carrito se insertarán aquí con JS -->
+        <p>Cargando tu carrito...</p>
+      </div>
+      <div class="cart-summary-total">
+        <span>Total a Pagar:</span>
+        <span id="summary-total-amount">$0.00</span>
+      </div>
+    </section>
+
+    <!-- Columna Derecha: Calculadora de Financiamiento -->
+    <section class="calculator-section card-section">
+      <h2 class="section-title">Configura tu Plan de Pagos</h2>
+      
+      <div class="calculator-form">
+        <div class="form-group">
+          <label for="initial-payment">Monto de la Inicial (Opcional)</label>
+          <div class="input-group">
+            <span>$</span>
+            <input type="number" id="initial-payment" placeholder="Calculado automáticamente" readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="installments">Número de Cuotas</label>
+          <div class="radio-button-group" id="installments-group">
+            <label><input type="radio" name="installments" value="2"><span>2</span></label>
+            <label><input type="radio" name="installments" value="3"><span>3</span></label>
+            <label><input type="radio" name="installments" value="4" checked><span>4</span></label>
+            <label><input type="radio" name="installments" value="6"><span>6</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="frequency">Frecuencia de Pago</label>
+          <div class="radio-button-group" id="frequency-group">
+            <label>
+              <input type="radio" name="frequency" value="weekly" data-text="Semanales"><span>Semanal</span>
+            </label>
+            <label>
+              <input type="radio" name="frequency" value="biweekly" data-text="Quincenales" checked><span>Quincenal</span>
+            </label>
+            <label>
+              <input type="radio" name="frequency" value="monthly" data-text="Mensuales"><span>Mensual</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-section">
+        <h3 class="section-title">Así quedaría tu plan:</h3>
+        <div id="plan-results" class="plan-results">
+          <div class="result-item">
+            <span>Monto a financiar:</span>
+            <strong id="amount-to-finance-result">$0.00</strong>
+          </div>
+          <div class="result-item">
+            <span>Monto por cuota:</span>
+            <strong id="installment-amount">$0.00</strong>
+          </div>
+          <div class="result-item">
+            <span>Cuotas restantes:</span>
+            <strong id="remaining-installments-result">0</strong>
+          </div>
+          <div class="result-item">
+            <span>Pagarías cada:</span>
+            <strong id="payment-frequency-result">15 días</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="customer-info-form">
+        <h3 class="section-title">Completa tus datos para solicitar</h3>
+        <input type="text" id="customer-name" placeholder="Tu Nombre Completo" required>
+        <input type="tel" id="customer-whatsapp" placeholder="Tu Número de WhatsApp" required>
+        <button id="request-plan-btn" class="cta">Solicitar Plan por WhatsApp</button>
+      </div>
+
+    </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>&copy; 2024 RUIJOS.Store - Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./data/data.js"></script>
+  <script src="./data/config.js" defer></script>
+  <script src="./js/programar-compra.js"></script>
+  <script src="./js/branding.js" defer></script>
+</body>
+</html>

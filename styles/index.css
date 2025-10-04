@@ -1,0 +1,1040 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"); */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+
+}
+
+/* --- PALETA PARA MODO NOCTURNO --- */
+body.dark-mode {
+  --color-primary: #a17a4c;       /* Un café más claro y visible sobre fondo oscuro */
+  --color-secondary: #8b5c2a;
+  --color-background: #1a1a1a;    /* Un gris muy oscuro, no negro puro */
+  --color-backgroundHighlight: #2c2c2c;
+  --color-surface: #252525;       /* Color para tarjetas y modales */
+  --color-text-primary: #e0e0e0;   /* Texto principal gris claro */
+  --color-text-secondary: #cccccc; /* Un gris aún más claro para máxima legibilidad */
+  --color-border: #3a3a3a;        /* Bordes sutiles */
+  --color-success: #2ecc71;
+  --color-error: #e74c3c;
+  --color-warning: #f1c40f;
+}
+
+:root {
+  --padding-container: 2em 0;
+  --color-title: var(--color-text-primary, #001a49);
+  --color-cta: var(--color-surface, #ffffff);
+  --bg-cta: var(--color-secondary, #3f2f17);
+  --hover-color-cta: var(--color-surface, #ffffff);
+  --hover-bg-cta: var(--color-primary, #b7774f);
+  --block-bg-color: lightgrey;
+  --container-bg-color: dimgrey;
+  --paleta-primary: #ffff00;
+  --paleta-secundary: #0000ff;
+  --paleta-font-cta: #ff0000;
+  --paleta-bg-cta: #008000;
+  /* Colores para modo claro (fallbacks) */
+  --color-background: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --nav-height: clamp(60px, 8vw, 80px);
+}
+
+.debug_color {
+  background-color: orangered;
+}
+
+.block_container_color {
+  background-color: #dfdfef;
+}
+
+.block_container_clear {
+  background-color: var(--block-bg-color);
+}
+
+body {
+  width: 100%;
+  /*min-width: 390px;*/
+
+  min-height: 100vh;
+  /*overflow-x: hidden;*/
+  font-family: "Poppins", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease; /* Transición suave */
+  background-color: var(--color-background); /* ¡AQUÍ ESTÁ LA MAGIA! */
+  color: var(--color-text-primary); /* ¡Y AQUÍ! */
+  line-height: 1.6;
+}
+
+/*.container_color {
+  background-color: dimgrey;
+}
+
+.XXblock_title {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 1em;
+}
+*/
+.paragraph {
+  /*font-size: 1.1rem;
+  text-align: left;
+  font-size: x-large;*/
+  white-space: pre-line;
+  text-align: justify;
+}
+
+.title {
+  font-size: xx-large;
+  color: var(--color-text-primary);
+  /*margin-bottom: 1.5em;*/
+}
+
+.subtitle {
+  font-size: x-large;
+  /*margin-bottom: 15px;*/
+  max-width: 80%; /* Limita el ancho para mejor legibilidad en escritorio */
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: var(--color-text-secondary, #666); /* Color más suave para jerarquía visual */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Asegurar que los subtítulos dentro de contenedores .title también se vean correctamente */
+.title .subtitle {
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  color: var(--color-text-secondary, #666);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Clase específica para el subtítulo de contacto */
+.contact-subtitle {
+  /* Esta clase ahora hereda de .subtitle y no necesita !important */
+  display: block;
+  margin-bottom: 1rem; /* Añadimos un espacio inferior consistente */
+}
+
+/* Espacio entre el título de la sección de contacto y el contenido */
+#contact_title {
+  margin-bottom: 3rem;
+}
+
+.container {
+  width: 90%;
+  /*max-width: 1200px;
+  margin: 0 auto;*/
+  /*overflow: hidden;*/
+  padding: var(--padding-container);
+}
+
+.hero {
+  width: 100%;
+  min-height: 75vh; /* Altura estandarizada */
+  position: relative;
+  color: var(--color-surface, #ffffff);
+  object-fit: fill;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  margin-bottom: 9.5vh; /* Compensa la altura del triángulo del clip-path (100% - 85% = 15% de 50vh) */
+  display: flex;
+  flex-direction: column;
+}
+
+.hero::before {
+  content: "";
+  /**/
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(180deg, #0000008c 0%, #0000008c 100%),
+    url("../images/ecommerce-ruijosStore.webp");
+  background-size: cover; /* La imagen cubre todo el espacio */
+  background-position: center 70%; /* Centra y baja la imagen */
+  background-attachment: fixed; /* ¡El efecto sorpresa parallax! */
+  z-index: -1;
+  /* clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%); Eliminado */
+}
+
+/* Ajuste para compatibilidad móvil */
+@media (max-width: 768px) {
+  .hero::before {
+    background-attachment: scroll; /* Desactiva el efecto parallax en móvil para que la imagen sea visible */
+    background-position: center center; /* Asegura que la imagen esté bien centrada en móvil */
+  }
+}
+
+.hero_titlesContainer {
+  margin: 0 auto;
+  /*--padding-container: 3.0em;*/
+  display: grid;
+  grid-auto-rows: max-content;
+  gap: 2.5rem;
+  text-align: center;
+}
+
+/* ¡AQUÍ ESTÁ LA MAGIA! Forzamos el color blanco para los textos del hero en cualquier modo */
+.hero .title, .hero .subtitle {
+  color: #ffffff; /* Siempre blanco para contraste con la imagen de fondo */
+}
+.hero .subtitle {
+  opacity: 0.9; /* Mantenemos la opacidad sutil para el subtítulo */
+}
+/* --- ESTILO ÚNICO Y DEFINITIVO PARA BOTONES .cta --- */
+/* --- ARQUITECTURA DE BOTONES .cta DEFINITIVA --- */
+
+/* 1. Regla Base .cta: Define la FORMA, COMPORTAMIENTO y COLORES por defecto */
+/* 1. Regla Base .cta: Define la FORMA, COMPORTAMIENTO y COLORES por defecto para TODOS los botones */
+.cta {
+  display: inline-block; /* Permite que se ajuste al contenido */
+  justify-self: center;
+  text-decoration: none;
+  padding: 13px 30px;
+  border-radius: 30px;
+  margin-top: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease, color 0.3s ease;
+  border: 2px solid transparent; /* Borde base para transiciones suaves */
+  transition: background-color 0.3s ease, transform 0.2s ease, border-color 0.3s ease;
+  border: 2px solid transparent; /* Borde base para transiciones */
+  cursor: pointer;
+  /* Colores por defecto (para secciones como "About", formularios, etc.) */
+  background-color: var(--color-primary);
+  color: var(--color-surface, #fff);
+}
+
+/* Comportamiento hover general */
+.cta:hover {
+  transform: scale(1.05);
+  background-color: var(--color-secondary);
+  color: whitesmoke;
+}
+
+
+
+/* >>>>>>> NAVEGACIÓN <<<<<<<<*/
+
+/* inProgress - BT Movil Details* ==> MOVER A: shop.css <== */
+
+.productDetails_movil {
+  display: none;
+}
+
+  /*.btMovilDetails_link {
+  margin-left: auto;
+    padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+gap: 2em;
+}*/
+
+.btMovilDetails_close {
+  /*display: var(--show, none);*/
+  width: 24px;
+  cursor: pointer;
+}
+
+/*.btMovilDetails_img {
+  display: block;
+  width: 30px;
+}
+*/
+/* inProgress - BT Movil Details* ==> MOVER A: shop.css <== */
+
+.nav {
+  --padding-container: 0;
+  display: flex;
+  align-items: center;
+  /*margin-left: 20px;*/
+  margin: 0 auto;
+  padding-top: 0; /* Aseguramos que no haya padding superior */
+}
+
+.nav_title {
+  margin-right: 20px;
+  font-size: xx-large;
+  /*font-weight: 500;*/
+}
+
+.nav_items {
+  list-style: none;
+}
+
+.nav_link {
+  margin-left: auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  /*  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;*/
+  gap: 2em;
+  margin-right: 3em; /* Espacio adicional a la derecha para no chocar con el botón del carrito */
+}
+
+.nav_links {
+  color: #ffffff; /* Forzado a blanco para que siempre sea visible sobre el hero */
+  text-decoration: none;
+}
+
+.nav_close {
+  display: var(--show, none);
+}
+
+/*.nav_movil {
+  margin-left: auto;
+  cursor: pointer;
+  display: none;
+  background-color: #ffffff;
+}
+
+.nav_img {
+  display: block;
+  width: 30px;
+}
+*/
+.nav_link--footer {
+  text-align: center;
+}
+
+
+.block_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 10px;
+  /*grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+ */
+}
+
+.block_flex {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+.block_flex_spaceBetween {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.flex_column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.flex_row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.boxContainer_center {
+  text-align: center;
+  gap: 1em
+}
+
+/*.flex_center {
+  gap: 10px;
+  justify-items: center;
+  justify-content: center;
+}*/
+
+.item_group {
+  margin-top: 15px;
+  margin-bottom: 30px;
+  border: #196612 solid 1px;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.item_desc {
+  width: 70%;
+  text-align: center;
+}
+
+.item_title {
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1em;
+  width: 100%;
+  /*min-width: 390px;*/
+}
+
+/* >>>>>>>>> BLOCK About <<<<<<<< */
+.block_about {
+  width: 80%;
+  margin: 0 auto;
+  padding-top: 2em;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.about_img {
+  width: 80%;
+  max-height: 340px;
+  object-fit: cover;
+}
+
+.about_desc {
+  width: auto;
+}
+
+.activeImg_thumbnails {
+  width: 74px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.product_price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin: 0 auto;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* >>>>>>>>> BLOCK Budget <<<<<<< */
+.budget_block {
+  min-height: 100vh;
+}
+
+/* >>>>>>>>> BLOCK customers <<<<<<< */
+
+.customers_block {
+  width: auto;
+}
+
+.block_contact {
+  width: 80%;
+  max-width: 1100px; /* Consistencia con otras secciones */
+  margin: 4rem auto; /* Espaciado moderno */
+  min-height: auto; /* La altura se basará en el contenido */
+  text-align: center;
+}
+
+/*chatGPT*/
+.mainFlex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/*chatGPT*/
+.mainFlex>div {
+  /* Layout asimétrico: 1/3 para datos, 2/3 para el formulario */
+  flex-grow: 1;
+  box-sizing: border-box;
+  align-content: center;
+}
+
+/* Estilo para la columna de datos de contacto */
+#contactDatos {
+  flex-basis: 300px; /* Ancho base más pequeño */
+  background-color: var(--color-surface, #fff);
+  border-radius: var(--border-radius-main, 12px);
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.contact_info_form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background-color: var(--color-primary, #8B5C2A); /* <<-- ¡AQUÍ ESTÁ EL CAMBIO! */
+  border-radius: var(--border-radius-main, 12px);
+  margin: 0; /* Reseteamos el margen */
+  padding: 2rem; /* Añadimos padding para darle aire */
+  flex-basis: 500px; /* Ancho base más grande */
+  color: var(--color-surface, #fff); /* <<-- AJUSTE: Texto blanco para contraste */
+}
+
+/* Ajustamos el color de los textos dentro del formulario */
+#contact_form_title h2,
+#contact_form_title p,
+.form_container label {
+  color: var(--color-surface, #fff);
+}
+/* Espacio debajo del correo electrónico en la sección de contacto */
+.flex_row:has(img[alt="email_icon"]) {
+  margin-bottom: 1rem;
+}
+
+/* --- ¡AQUÍ ESTÁ LA MAGIA! --- */
+/* Anulamos el color azul por defecto de los enlaces en la sección de contacto */
+#contactDatos a,
+#contactDatos a:visited {
+  color: inherit; /* Hereda el color del padre, que ya se adapta al modo */
+  text-decoration: none;
+}
+#contactDatos a:hover {
+  text-decoration: underline;
+}
+
+/* Espacio debajo del enlace de Facebook en la sección de contacto */
+.flex_row:has(img[alt="facebook_icom"]) {
+  margin-bottom: 1rem;
+}
+
+.form_container input, .form_container textarea {
+  background-color: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 8px;
+  padding: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact_form_button {
+  display: inline-block;
+  background-color: var(--bg-cta);
+  color: var(--color-cta);
+  text-decoration: none;
+  padding: 13px 30px;
+  border-radius: 30px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  border: none; /* Aseguramos que no tenga borde */
+}
+
+.contact_form_button:hover {
+  background-color: var(--hover-bg-cta);
+  color: var(--hover-color-cta);
+}
+
+/* >>>>>>> BLOCK Blog <<<<<<<< */
+
+/*.block_blog {
+  width: 80%;
+  margin: 0 auto;
+  min-height: 80vh;
+  margin-top: 100px;
+  text-align: center;
+}*/
+
+/* >>>>>>> BLOCK footer  <<<<<<<< */
+/* Ajuste: grid más flexible para el footer */
+.footer {
+  background-color: var(--color-textPrimary, #333);
+  color: var(--color-surface, #dfdfef);
+  margin: 0 auto;
+  padding: 0;
+  margin-top: 100px;
+  padding-bottom: 100px;
+  margin: 0 auto;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); /* Antes: 390px, ahora 280px */
+}
+
+/* Centrado vertical y horizontal en el rango problemático */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+  .footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .footer_column {
+    width: 100% !important;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* Espaciado adicional para evitar que el bottom-nav obstruya el footer */
+@media screen and (max-width: 768px) {
+  .footer {
+    padding-bottom: 160px; /* 100px original + 60px del bottom-nav */
+  }
+
+  /* Responsive para el formulario de contacto */
+  .contact_info_form {
+    margin: 15px !important;
+    padding: 15px !important;
+    width: calc(100% - 30px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .form_container {
+    width: 100% !important;
+  }
+
+  .form_container input,
+  .form_container textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    font-size: 16px !important; /* Evita zoom en iOS */
+  }
+
+  .contact_form_button {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px 0 !important;
+  }
+}
+
+.footer_empresa {
+  justify-items: center;
+}
+
+.footer_icons {
+  background-color: var(--color-surface, #ffffff);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.footer_newsletter {
+  border: solid whitesmoke 0.5px;
+  border-radius: 10px;
+  padding: 0.5em;
+}
+
+.form_container {
+  display: flex;
+  flex-direction: column;
+}
+
+.form_newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo_box_light {
+  width: 20%;
+  border: solid whitesmoke 1px;
+}
+
+.logo_box_dark {
+  width: 20%;
+  background-color: var(--color-border, lightgray);
+  color: #000
+}
+
+.logo_div {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo-link {
+  display: inline-block;
+}
+.header-logo {
+  max-height: 60px; /* Ajusta la altura máxima del logo */
+  width: auto;
+}
+.floatNav {
+  display: none;
+}
+
+
+.goTop {
+  position: fixed;
+  bottom: 90px;
+  right: 5px;
+  background-color: var(--color-primary, brown);
+  color: var(--color-surface, white);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 2px 5px #141266;
+}
+
+.goBottom {
+  position: fixed;
+  bottom: 50px;
+  right: 5px;
+  background-color: var(--color-primary, brown);
+  color: var(--color-surface, white);
+  border-radius: 0 0 50% 50%;
+  box-shadow: 0 2px 5px #141266;
+}
+
+/* Validación visual para formularios específicos */
+#contact_form input:invalid,
+#contact_form textarea:invalid,
+#newsletter_form input:invalid {
+  border: 2px solid var(--color-error, #e74c3c);
+  /* Rojo para campos inválidos */
+  background-color: #ffebee;
+}
+
+/* Se aplica solo a los formularios de contacto y newsletter */
+#contact_form input:valid,
+#contact_form textarea:valid,
+#newsletter_form input:valid {
+  border: 2px solid var(--color-success, #2ecc71);
+  /* Verde para campos válidos */
+  background-color: #e8f5e9;
+}
+
+/* Mensaje de error personalizado (puedes agregar un span con la clase .error-message en el HTML y mostrarlo con JS) */
+.error-message {
+  color: var(--color-error, #e74c3c);
+  font-size: 0.95em;
+  margin-top: 4px;
+  display: block;
+}
+
+.success-message {
+  color: var(--color-success, #2ecc71);
+  font-size: 0.95em;
+  margin-top: 4px;
+  display: block;
+}
+
+.success-message, .error-message {
+  padding: 1em;
+  margin-top: 1em;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.success-message {
+  background-color: #e8f5e9; /* Verde claro */
+  color: var(--color-success, #2e7d32); /* Verde oscuro */
+}
+
+.error-message {
+  background-color: #ffebee; /* Rojo claro */
+  color: var(--color-error, #c62828); /* Rojo oscuro */
+}
+
+/* Responsive para pantallas muy pequeñas */
+@media screen and (max-width: 435px) {
+  .contact_info_form {
+    margin: 10px !important;
+    padding: 10px !important;
+    width: calc(100% - 20px) !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .form_container input,
+  .form_container textarea {
+    padding: 10px !important;
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .contact_form_button {
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+  }
+
+  /* Ajustar el contenedor principal de contacto */
+  .mainFlex > div {
+    padding: 1em !important;
+    min-width: 280px !important;
+  }
+}
+
+/* --- AJUSTES RESPONSIVE PARA FORMULARIOS E INPUTS --- */
+.contact_info_form {
+  width: 100%;
+  min-width: 0 !important;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+.form_container {
+  width: 100%;
+  min-width: 0;
+  max-width: 400px; /* Opcional, para que no sea gigante en escritorio */
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.form_container input,
+.form_container textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 400px;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .form_container {
+    max-width: 100vw;
+    padding: 0;
+  }
+  .form_container input,
+  .form_container textarea {
+    max-width: 100vw;
+    padding: 10px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 435px) {
+  .contact_info_form {
+    padding: 8px !important;
+    margin: 5px !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+  .form_container {
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+  .form_container input,
+  .form_container textarea {
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    padding: 8px !important;
+    font-size: 16px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* --- ESTILOS DEL FOOTER (OPTIMIZADOS) --- */
+.footer {
+  background-color: var(--color-text-primary, #333); /* Fondo oscuro en modo claro, se adapta en modo oscuro */
+  color: var(--color-surface, #dfdfef); /* Color de texto base, se adapta en modo oscuro */
+  margin-top: 100px;
+  padding: 2em 1em 5em 1em;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2rem; /* Añade un espacio consistente entre columnas */
+  box-sizing: border-box;
+  font-size: 15px; /* Unificamos el tamaño de fuente base */
+}
+
+
+.footer_column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1 1 200px; /* Flex-grow, flex-shrink, base width */
+  max-width: 300px;
+  box-sizing: border-box;
+}
+
+.footer-logo-link {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  max-height: 45px; /* Un tamaño discreto para el footer */
+  width: auto;
+  /* El filtro se aplicará con CSS para adaptarse al modo */
+  transition: filter 0.3s ease;
+}
+
+@media screen and (max-width: 768px) {
+  .footer {
+    flex-direction: column; /* ¡AQUÍ ESTÁ EL CAMBIO! Apila las columnas verticalmente */
+    align-items: center; /* Centra las columnas apiladas */
+    padding-bottom: 160px; /* Espacio para el menú inferior móvil */
+    font-size: 14px; /* Unificamos el tamaño de fuente para móvil */
+  }
+  .footer_column {
+    margin: 0 0 2rem 0; /* Aumentamos el margen inferior para separar las secciones */
+    width: 100%; /* Asegura que cada columna ocupe todo el ancho */
+    max-width: 320px; /* Limita el ancho para que no se vea demasiado estirado */
+  }
+  /* ¡AQUÍ ESTÁ EL CAMBIO! Añadimos espacio superior solo a la columna del logo en móvil */
+  #footer-logo-column {
+    margin-top: 2rem;
+  }
+}
+
+/* --- ESTILOS DE COLOR DEL FOOTER PARA DARK MODE --- */
+
+/* Por defecto (Modo Claro) */
+.footer p, .footer a, .footer label {
+  color: #dfdfef; /* Un blanco suave para el modo claro */
+  text-decoration: none;
+}
+.footer-logo {
+  filter: invert(1) opacity(0.8); /* Logo blanco en modo claro */
+}
+
+/* Cuando el modo oscuro está activo */
+body.dark-mode .footer {
+  background-color: var(--color-surface); /* Fondo gris oscuro del tema */
+  color: var(--color-text-primary); /* Texto principal del tema */
+}
+body.dark-mode .footer p, body.dark-mode .footer a, body.dark-mode .footer label {
+  color: var(--color-text-primary); /* Texto principal del tema */
+}
+body.dark-mode .footer-logo {
+  filter: none; /* El logo se muestra en su color original sobre fondo oscuro */
+}
+
+/* --- ESTÁNDARES DE FUENTE PARA CONTENIDO DEL FOOTER --- */
+.footer_column .item_title {
+  font-size: 17px;
+  font-weight: bold;
+}
+@media (max-width: 768px) {
+  .footer_column .item_title {
+    font-size: 15px;
+  }
+}
+
+/* --- ESTÁNDARES DE FUENTE GLOBALES PARA TODAS LAS SECCIONES --- */
+body, .main, .block_about, .block_contact, .shopContainer, .shopContainerV2 {
+  font-size: 15px;
+}
+
+.title, h1, h2 {
+  font-size: 28px; 
+  font-weight: bold;
+}
+
+.subtitle, h3, h4 { 
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.paragraph, p, span, a {
+  font-size: 15px;
+}
+
+.item_title {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+button, .cta, .contact_form_button {
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  body, .main, .block_about, .block_contact, .shopContainer, .shopContainerV2 {
+    font-size: 14px;
+  }
+  .title, h1, h2 {
+    font-size: 22px;
+  }
+  .subtitle, h3, h4 {
+    font-size: 16px;
+  }
+  .paragraph, p, span, a {
+    font-size: 14px;
+  }
+  .item_title {
+    font-size: 15px;
+  }
+  button, .cta, .contact_form_button {
+    font-size: 14px;
+  }
+}
+
+/* --- NUEVA BARRA DE HERRAMIENTAS SUPERIOR --- */
+.top-toolbar {
+  display: none; /* Oculta por defecto en móvil */
+  background-color: rgba(0, 0, 0, 0.15); /* Fondo oscuro semitransparente */
+  backdrop-filter: blur(5px); /* Efecto de desenfoque para un look moderno */
+  -webkit-backdrop-filter: blur(5px);
+  padding: 0.25rem 0;
+  width: 100%;
+}
+/* Lógica para mostrar/ocultar sol/luna (Corregida) */
+.moon-icon { display: block; } /* Muestra la luna en modo claro */
+.sun-icon { display: none; }  /* Oculta el sol en modo claro */
+body.dark-mode .moon-icon { display: none; } /* Oculta la luna en modo oscuro */
+body.dark-mode .sun-icon { display: block; } /* Muestra el sol en modo oscuro */
+
+body.dark-mode #theme-toggle {
+  background-color: #000; /* Mantenemos el fondo negro */
+  color: #fff; /* El ícono del sol vuelve a ser blanco para máximo contraste */
+}
+
+.top-toolbar-container {
+  display: flex;
+  justify-content: flex-end; /* Alinea los íconos a la derecha */
+  align-items: center;
+  padding: 0; /* El padding del .container general no es necesario aquí */
+}
+
+/* --- ESTILOS BASE PARA TODOS LOS ÍCONOS DE LA BARRA DE HERRAMIENTAS --- */
+.toolbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  opacity: 0.7;
+  padding: 0.5rem;
+  transition: opacity 0.3s ease, background-color 0.3s ease;
+  border-radius: 8px;
+}
+
+/* --- ESTILOS PARA EL BOTÓN DE MODO NOCTURNO --- */
+#theme-toggle.toolbar-icon {
+  background-color: #000; /* Fondo negro en modo claro */
+  color: #fff; /* Icono blanco en modo claro */
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 6px; /* Padding interno para el ícono */
+  opacity: 1; /* Aseguramos que sea completamente visible */
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+/* Estilos para los otros íconos de la barra de herramientas */
+.toolbar-icon:not(#theme-toggle) {
+    color: #fff;
+    opacity: 0.7;
+    padding: 0.5rem;
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+    border-radius: 8px;
+}
+
+.toolbar-icon:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Media Query para mostrar el enlace solo en pantallas grandes */
+@media (min-width: 769px) {
+  .top-toolbar {
+    display: block;
+  }
+}

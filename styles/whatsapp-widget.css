@@ -1,0 +1,51 @@
+/* styles/whatsapp-widget.css */
+
+.whatsapp-widget {
+  position: fixed;
+  bottom: 25px;
+  left: 25px; /* Lo movemos a la izquierda */
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-success, #25D366); /* Color oficial de WhatsApp */
+  color: var(--color-surface, #fff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1002; /* Por encima del menú móvil (1001) */
+  transition: transform 0.3s ease-out, opacity 0.5s ease;
+  transform: scale(0); /* Oculto por defecto para aparecer con JS */
+  opacity: 0;
+  text-decoration: none;
+}
+
+.whatsapp-widget.visible {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.whatsapp-widget:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+.whatsapp-widget svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+/* Ajuste para que no quede debajo del menú inferior en móviles */
+@media (max-width: 768px) {
+  .whatsapp-widget {
+    bottom: 75px; /* 60px del nav + 25px de margen */
+    width: 50px; /* Reducimos el tamaño en móvil */
+    height: 50px;
+  }
+
+  .whatsapp-widget svg {
+    width: 28px; /* Ajustamos el ícono al nuevo tamaño */
+    height: 28px;
+  }
+}
